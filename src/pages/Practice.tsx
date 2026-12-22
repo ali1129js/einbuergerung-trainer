@@ -33,7 +33,7 @@ export function PracticeIndex() {
           return (
             <Link key={s.key} href={`/practice/${s.key}`} className="card list-card">
               <div className="row" style={{ gap: 6 }}>
-                <h3 lang={isTopic ? "de" : undefined}>{title}</h3>
+                <h2 lang={isTopic ? "de" : undefined}>{title}</h2>
                 <span className="spacer" />
                 <span className="badge">{qs.length}</span>
               </div>
