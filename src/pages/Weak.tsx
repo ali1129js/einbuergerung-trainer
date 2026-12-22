@@ -104,6 +104,15 @@ export function WeakPractice() {
           setSelected(i);
           record(id, i === q.answerIndex);
         }}
+        onNext={
+          selected !== undefined
+            ? () => {
+                setSession((s) => answerWeak(s, selected === q.answerIndex));
+                setSelected(undefined);
+                window.scrollTo(0, 0);
+              }
+            : undefined
+        }
       />
       <div className="sticky-actions">
         <button

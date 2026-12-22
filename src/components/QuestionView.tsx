@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { Question } from "@/schema";
 import { fill } from "@/lib/i18n";
 import { imageUrl, TOPIC_LABEL } from "@/lib/questions";
@@ -11,6 +12,7 @@ export function QuestionView({
   selected,
   reveal,
   onSelect,
+  onNext,
   label,
 }: {
   q: Question;
@@ -18,11 +20,47 @@ export function QuestionView({
   /** Show correct/wrong colouring and the explanation. */
   reveal: boolean;
   onSelect?: (i: number) => void;
+  onNext?: () => void;
   label?: string;
 }) {
   const { locale, t } = useLocale();
   const topicName = locale === "de" ? q.topic : TOPIC_LABEL[q.topic];
   const pictureAlt = fill(t.pictureAlt, { id: q.id });
+  useEffect(() => {
+    if (!onSelect && !onNext) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (/^[1-4]$/.test(event.key)) {
+        const index = Number(event.key) - 1;
+        if (!reveal && onSelect && index < q.options.length) {
+          event.preventDefault();
+          onSelect(index);
+        }
+        return;
+      }
+      if (event.key === "Enter" && onNext) {
+        if (target && (target.tagName === "BUTTON" || target.tagName === "A" || target.tagName === "SUMMARY")) {
+          return;
+        }
+        event.preventDefault();
+        onNext();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onSelect, onNext, reveal, q.options.length]);
+
   return (
     <article className="card stack" aria-label={fill(t.questionN, { n: q.id })}>
       <div className="q-meta">
@@ -87,6 +125,7 @@ export function QuestionView({
           <ExplanationBox q={q} />
         </>
       )}
+          {(onSelect || onNext) && <p className="small muted">{t.keyboardHint}</p>}
     </article>
   );
 }

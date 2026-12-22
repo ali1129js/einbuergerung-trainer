@@ -115,6 +115,7 @@ export function PracticeSession({ setKey }: { setKey: string }) {
           setAnswers((a) => ({ ...a, [q.id]: i }));
           record(q.id, i === q.answerIndex);
         }}
+        onNext={() => setPos((p) => p + 1)}
       />
       <div className="sticky-actions">
         <button className="btn" disabled={pos === 0} onClick={() => setPos((p) => p - 1)}>

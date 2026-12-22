@@ -137,6 +137,7 @@ export interface UIStrings {
   closePicture: string;
   brandenburgBadge: string;
   numberBadge: string;
+  keyboardHint: string;
 }
 
 export const STRINGS: Record<Locale, UIStrings> = {
@@ -274,6 +275,7 @@ export const STRINGS: Record<Locale, UIStrings> = {
     closePicture: "Close enlarged picture",
     brandenburgBadge: "Brandenburg {n}",
     numberBadge: "Nr. {n}",
+    keyboardHint: "Keys 1-4 pick an answer, Enter goes next.",
   },
   de: {
     language: "Sprache",
@@ -410,6 +412,7 @@ export const STRINGS: Record<Locale, UIStrings> = {
     closePicture: "Vergrößertes Bild schließen",
     brandenburgBadge: "Brandenburg {n}",
     numberBadge: "Nr. {n}",
+    keyboardHint: "Tasten 1-4 wählen eine Antwort, Enter geht weiter.",
   },
 };
 

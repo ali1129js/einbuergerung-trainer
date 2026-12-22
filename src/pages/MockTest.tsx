@@ -100,6 +100,7 @@ export function MockTest() {
         selected={state.answers[q.id]}
         reveal={false}
         onSelect={(i) => setState({ ...state, answers: { ...state.answers, [q.id]: i } })}
+        onNext={state.current < MOCK_TOTAL - 1 ? () => go(state.current + 1) : undefined}
       />
       <div className="sticky-actions">
         <button className="btn" disabled={state.current === 0} onClick={() => go(state.current - 1)}>
