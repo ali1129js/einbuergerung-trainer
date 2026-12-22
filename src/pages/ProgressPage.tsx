@@ -1,5 +1,7 @@
+import { useRef, useState, type ChangeEvent } from "react";
 import { TopicBar } from "@/components/AppShell";
 import { ThemeOptions } from "@/components/ThemePicker";
+import { downloadProgressBackup, parseProgressBackup } from "@/lib/backup";
 import { fill } from "@/lib/i18n";
 import { topicStats } from "@/lib/progress";
 import { QUESTIONS, TOPIC_LABEL } from "@/lib/questions";
@@ -7,13 +9,41 @@ import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
 
 export function ProgressPage() {
-  const { progress, reset } = useProgress();
+  const { progress, replace, reset } = useProgress();
   const { locale, t } = useLocale();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [backupNotice, setBackupNotice] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+
   const stats = topicStats(QUESTIONS, progress);
   const sum = stats.reduce(
     (a, s) => ({ total: a.total + s.total, seen: a.seen + s.seen, mastered: a.mastered + s.mastered, weak: a.weak + s.weak }),
     { total: 0, seen: 0, mastered: 0, weak: 0 }
   );
+
+  function handleExport(): void {
+    downloadProgressBackup(progress);
+    setBackupNotice({ kind: "ok", text: t.backupExported });
+  }
+
+  async function handleFileChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    const raw = await file.text();
+    const parsed = parseProgressBackup(raw);
+    if (!parsed.ok) {
+      setBackupNotice({ kind: "error", text: fill(t.backupInvalid, { reason: parsed.error }) });
+      return;
+    }
+
+    const confirmed = window.confirm(fill(t.backupConfirm, { count: parsed.entryCount }));
+    if (!confirmed) return;
+
+    replace(parsed.progress);
+    setBackupNotice({ kind: "ok", text: fill(t.backupImported, { count: parsed.entryCount }) });
+  }
+
   return (
     <>
       <div className="stack" style={{ gap: 4 }}>
@@ -55,6 +85,36 @@ export function ProgressPage() {
           </section>
         ))}
       </div>
+      <section className="card stack" aria-labelledby="backup-h">
+        <h2 id="backup-h">{t.backupTitle}</h2>
+        <p className="muted small">{t.backupIntro}</p>
+        <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+          <button type="button" className="btn" onClick={handleExport}>
+            {t.backupExport}
+          </button>
+          <button type="button" className="btn" onClick={() => fileInputRef.current?.click()}>
+            {t.backupImport}
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            aria-label={t.backupImport}
+            style={{ display: "none" }}
+            onChange={(e) => {
+              void handleFileChange(e);
+            }}
+          />
+        </div>
+        {backupNotice && (
+          <p
+            role={backupNotice.kind === "error" ? "alert" : "status"}
+            className={backupNotice.kind === "error" ? "small" : "muted small"}
+          >
+            {backupNotice.text}
+          </p>
+        )}
+      </section>
       <section className="card stack" aria-labelledby="appearance-h">
         <h2 id="appearance-h">{t.appearance}</h2>
         <ThemeOptions />

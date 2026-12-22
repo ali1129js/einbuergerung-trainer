@@ -112,6 +112,14 @@ export interface UIStrings {
   progressStats: string;
   progressAccuracy: string;
   appearance: string;
+  backupTitle: string;
+  backupIntro: string;
+  backupExport: string;
+  backupImport: string;
+  backupConfirm: string;
+  backupImported: string;
+  backupExported: string;
+  backupInvalid: string;
   resetProgress: string;
   resetConfirm: string;
   pictureAlt: string;
@@ -241,6 +249,14 @@ export const STRINGS: Record<Locale, UIStrings> = {
     progressStats: "{seen} seen · {weak} weak",
     progressAccuracy: "{seen} seen · {weak} weak · accuracy {accuracy}",
     appearance: "Appearance",
+    backupTitle: "Backup & restore",
+    backupIntro: "Export your progress and weak questions as JSON, or restore from a saved file.",
+    backupExport: "Export JSON backup",
+    backupImport: "Import JSON backup",
+    backupConfirm: "Replace your current progress with {count} saved question(s) from this backup?",
+    backupImported: "Backup restored ({count} saved questions).",
+    backupExported: "Backup file downloaded.",
+    backupInvalid: "Could not import backup: {reason}. Your saved progress was not changed.",
     resetProgress: "Reset progress",
     resetConfirm: "Delete all saved progress on this device?",
     pictureAlt: "Picture for question {id}",
@@ -369,6 +385,14 @@ export const STRINGS: Record<Locale, UIStrings> = {
     progressStats: "{seen} gesehen · {weak} schwach",
     progressAccuracy: "{seen} gesehen · {weak} schwach · Trefferquote {accuracy}",
     appearance: "Darstellung",
+    backupTitle: "Backup & Wiederherstellen",
+    backupIntro: "Sichere deinen Fortschritt und deine Schwachstellen als JSON oder stelle sie aus einer Datei wieder her.",
+    backupExport: "JSON-Backup exportieren",
+    backupImport: "JSON-Backup importieren",
+    backupConfirm: "Aktuellen Fortschritt durch {count} gespeicherte Frage(n) aus diesem Backup ersetzen?",
+    backupImported: "Backup wiederhergestellt ({count} gespeicherte Fragen).",
+    backupExported: "Backup-Datei heruntergeladen.",
+    backupInvalid: "Backup konnte nicht importiert werden: {reason}. Dein gespeicherter Fortschritt wurde nicht verändert.",
     resetProgress: "Fortschritt zurücksetzen",
     resetConfirm: "Allen gespeicherten Fortschritt auf diesem Gerät löschen?",
     pictureAlt: "Bild zu Frage {id}",

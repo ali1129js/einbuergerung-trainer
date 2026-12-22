@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { emptyProgress, recordAnswer, type Progress } from "@/lib/progress";
+import { emptyProgress, ProgressSchema, recordAnswer, type Progress } from "@/lib/progress";
 import { browserKV, loadProgress, saveProgress, type LoadResult } from "@/lib/storage";
 
 interface Ctx {
@@ -7,6 +7,7 @@ interface Ctx {
   loadError: Extract<LoadResult, { ok: false }> | null;
   record: (id: string, correct: boolean) => void;
   recordMany: (items: { id: string; correct: boolean }[]) => void;
+  replace: (next: Progress) => void;
   reset: () => void;
 }
 
@@ -34,6 +35,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       record: (id, correct) => update((p) => recordAnswer(p, id, correct, Date.now())),
       recordMany: (items) =>
         update((p) => items.reduce((acc, it) => recordAnswer(acc, it.id, it.correct, Date.now()), p)),
+      replace: (next) => update(() => ProgressSchema.parse(next)),
       reset: () => update(() => emptyProgress()),
     }),
     [progress, initial, update]
