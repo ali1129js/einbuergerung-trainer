@@ -2,6 +2,7 @@ import { useRef, useState, type ChangeEvent } from "react";
 import { TopicBar } from "@/components/AppShell";
 import { ThemeOptions } from "@/components/ThemePicker";
 import { downloadProgressBackup, parseProgressBackup } from "@/lib/backup";
+import { downloadProgressCsv } from "@/lib/progressCsv";
 import { fill } from "@/lib/i18n";
 import { topicStats } from "@/lib/progress";
 import { QUESTIONS, TOPIC_LABEL } from "@/lib/questions";
@@ -23,6 +24,11 @@ export function ProgressPage() {
   function handleExport(): void {
     downloadProgressBackup(progress);
     setBackupNotice({ kind: "ok", text: t.backupExported });
+  }
+
+  function handleExportCsv(): void {
+    downloadProgressCsv(QUESTIONS, progress);
+    setBackupNotice({ kind: "ok", text: t.backupCsvExported });
   }
 
   async function handleFileChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {
@@ -91,6 +97,9 @@ export function ProgressPage() {
         <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
           <button type="button" className="btn" onClick={handleExport}>
             {t.backupExport}
+          </button>
+          <button type="button" className="btn" onClick={handleExportCsv}>
+            {t.backupExportCsv}
           </button>
           <button type="button" className="btn" onClick={() => fileInputRef.current?.click()}>
             {t.backupImport}
