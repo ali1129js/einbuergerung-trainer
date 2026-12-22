@@ -144,6 +144,13 @@ export interface UIStrings {
   brandenburgBadge: string;
   numberBadge: string;
   keyboardHint: string;
+  shortcutsButton: string;
+  shortcutsTitle: string;
+  shortcutsClose: string;
+  shortcutAnswer: string;
+  shortcutNext: string;
+  shortcutHelp: string;
+  shortcutClose: string;
 }
 
 export const STRINGS: Record<Locale, UIStrings> = {
@@ -288,6 +295,13 @@ export const STRINGS: Record<Locale, UIStrings> = {
     brandenburgBadge: "Brandenburg {n}",
     numberBadge: "Nr. {n}",
     keyboardHint: "Keys 1-4 pick an answer, Enter goes next.",
+    shortcutsButton: "Keyboard shortcuts (?)",
+    shortcutsTitle: "Keyboard shortcuts",
+    shortcutsClose: "Close",
+    shortcutAnswer: "Pick answer A–D",
+    shortcutNext: "Next question",
+    shortcutHelp: "Open or close this dialog",
+    shortcutClose: "Close dialog",
   },
   de: {
     language: "Sprache",
@@ -431,6 +445,13 @@ export const STRINGS: Record<Locale, UIStrings> = {
     brandenburgBadge: "Brandenburg {n}",
     numberBadge: "Nr. {n}",
     keyboardHint: "Tasten 1-4 wählen eine Antwort, Enter geht weiter.",
+    shortcutsButton: "Tastenkürzel (?)",
+    shortcutsTitle: "Tastenkürzel",
+    shortcutsClose: "Schließen",
+    shortcutAnswer: "Antwort A–D wählen",
+    shortcutNext: "Nächste Frage",
+    shortcutHelp: "Diese Hilfe öffnen oder schließen",
+    shortcutClose: "Dialog schließen",
   },
 };
 

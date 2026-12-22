@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { TopicBar } from "@/components/AppShell";
 import { QuestionView } from "@/components/QuestionView";
+import { ShortcutsDialog } from "@/components/ShortcutsDialog";
 import { fill, practiceSetTitle } from "@/lib/i18n";
 import { isMastered, isWeak } from "@/lib/progress";
 import { PRACTICE_SETS, practiceSet } from "@/lib/practice";
@@ -149,6 +150,7 @@ export function PracticeSession({ setKey }: { setKey: string }) {
         <span className="small muted">
           {fill(t.practiceProgress, { pos: pos + 1, total: order.length, right, done })}
         </span>
+        <ShortcutsDialog />
       </div>
       <QuestionView
         key={q.id}

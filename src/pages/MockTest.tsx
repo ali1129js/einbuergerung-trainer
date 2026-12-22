@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { QuestionView } from "@/components/QuestionView";
+import { ShortcutsDialog } from "@/components/ShortcutsDialog";
 import { fill, type UIStrings } from "@/lib/i18n";
 import {
   composeMockTest,
@@ -92,6 +93,7 @@ export function MockTest() {
         </span>
         <span className="spacer" />
         <span className="small muted">{fill(t.mockAnswered, { answered: answeredCount, total: MOCK_TOTAL })}</span>
+        <ShortcutsDialog />
       </div>
       <QuestionView
         key={q.id}
