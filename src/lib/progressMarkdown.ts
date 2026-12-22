@@ -1,0 +1,44 @@
+import type { Locale } from "./i18n";
+import { topicStats, type Progress } from "./progress";
+import { TOPIC_LABEL } from "./questions";
+import type { Question } from "@/schema";
+
+export function formatProgressMarkdown(
+  questions: readonly Question[],
+  progress: Progress,
+  locale: Locale,
+): string {
+  const stats = topicStats(questions, progress);
+  const sum = stats.reduce(
+    (a, s) => ({
+      total: a.total + s.total,
+      seen: a.seen + s.seen,
+      mastered: a.mastered + s.mastered,
+      weak: a.weak + s.weak,
+    }),
+    { total: 0, seen: 0, mastered: 0, weak: 0 },
+  );
+  const readiness = sum.total > 0 ? Math.round((sum.mastered / sum.total) * 100) : 0;
+
+  const isDe = locale === "de";
+  const lines: string[] = [
+    isDe ? "# Einbürgerungstrainer — Fortschritt" : "# Einbürgerungstrainer — Progress Summary",
+    "",
+    isDe
+      ? `**Bereitschaft:** ${readiness} % (${sum.mastered} / ${sum.total} gelernt · ${sum.seen} gesehen · ${sum.weak} schwach)`
+      : `**Readiness:** ${readiness}% (${sum.mastered} / ${sum.total} learned · ${sum.seen} seen · ${sum.weak} weak)`,
+    "",
+    isDe
+      ? "| Thema | Gelernt | Gesehen | Schwach | Genauigkeit |"
+      : "| Topic | Learned | Seen | Weak | Accuracy |",
+    "| --- | ---: | ---: | ---: | ---: |",
+  ];
+
+  for (const s of stats) {
+    const label = isDe ? s.topic : `${s.topic} (${TOPIC_LABEL[s.topic]})`;
+    const acc = s.accuracy === null ? "–" : isDe ? `${s.accuracy} %` : `${s.accuracy}%`;
+    lines.push(`| ${label} | ${s.mastered}/${s.total} | ${s.seen} | ${s.weak} | ${acc} |`);
+  }
+
+  return lines.join("\n");
+}

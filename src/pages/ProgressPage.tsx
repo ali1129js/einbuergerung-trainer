@@ -3,6 +3,7 @@ import { TopicBar } from "@/components/AppShell";
 import { ThemeOptions } from "@/components/ThemePicker";
 import { downloadProgressBackup, parseProgressBackup } from "@/lib/backup";
 import { downloadProgressCsv } from "@/lib/progressCsv";
+import { formatProgressMarkdown } from "@/lib/progressMarkdown";
 import { fill } from "@/lib/i18n";
 import { topicStats } from "@/lib/progress";
 import { QUESTIONS, TOPIC_LABEL } from "@/lib/questions";
@@ -14,12 +15,22 @@ export function ProgressPage() {
   const { locale, t } = useLocale();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [backupNotice, setBackupNotice] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [copyStatus, setCopyStatus] = useState<string>("");
 
   const stats = topicStats(QUESTIONS, progress);
   const sum = stats.reduce(
     (a, s) => ({ total: a.total + s.total, seen: a.seen + s.seen, mastered: a.mastered + s.mastered, weak: a.weak + s.weak }),
     { total: 0, seen: 0, mastered: 0, weak: 0 }
   );
+
+  async function handleCopyMarkdown(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(formatProgressMarkdown(QUESTIONS, progress, locale));
+      setCopyStatus(t.progressCopiedMarkdown);
+    } catch {
+      setCopyStatus(t.progressCopyFailed);
+    }
+  }
 
   function handleExport(): void {
     downloadProgressBackup(progress);
@@ -57,10 +68,24 @@ export function ProgressPage() {
         <div className="row" style={{ gap: 8, alignItems: "center" }}>
           <h1>{t.progressTitle}</h1>
           <span className="spacer" />
+          <button
+            type="button"
+            className="btn print-hide"
+            onClick={() => {
+              void handleCopyMarkdown();
+            }}
+          >
+            {t.progressCopyMarkdown}
+          </button>
           <button type="button" className="btn print-hide" onClick={() => window.print()}>
             {t.progressPrint}
           </button>
         </div>
+        {copyStatus && (
+          <p role="status" aria-live="polite" className="muted small print-hide">
+            {copyStatus}
+          </p>
+        )}
         <p className="muted small">
           <span className="badge badge--green">{t.kpiLearned}</span> {t.progressLegendMid}{" "}
           <span className="badge badge--blue">{t.kpiSeen}</span> · <span className="badge badge--red">{t.kpiWeak}</span>

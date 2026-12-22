@@ -117,6 +117,9 @@ export interface UIStrings {
   backupExport: string;
   backupExportCsv: string;
   progressPrint: string;
+  progressCopyMarkdown: string;
+  progressCopiedMarkdown: string;
+  progressCopyFailed: string;
   backupCsvExported: string;
   backupImport: string;
   backupConfirm: string;
@@ -258,6 +261,9 @@ export const STRINGS: Record<Locale, UIStrings> = {
     backupExport: "Export JSON backup",
     backupExportCsv: "Export progress CSV",
     progressPrint: "Print",
+    progressCopyMarkdown: "Copy as Markdown",
+    progressCopiedMarkdown: "Progress copied as Markdown.",
+    progressCopyFailed: "Could not copy progress summary.",
     backupCsvExported: "Progress CSV downloaded.",
     backupImport: "Import JSON backup",
     backupConfirm: "Replace your current progress with {count} saved question(s) from this backup?",
@@ -398,6 +404,9 @@ export const STRINGS: Record<Locale, UIStrings> = {
     backupExport: "JSON-Backup exportieren",
     backupExportCsv: "Fortschritt als CSV exportieren",
     progressPrint: "Drucken",
+    progressCopyMarkdown: "Als Markdown kopieren",
+    progressCopiedMarkdown: "Fortschritt als Markdown kopiert.",
+    progressCopyFailed: "Fortschritt konnte nicht kopiert werden.",
     backupCsvExported: "Fortschritts-CSV heruntergeladen.",
     backupImport: "JSON-Backup importieren",
     backupConfirm: "Aktuellen Fortschritt durch {count} gespeicherte Frage(n) aus diesem Backup ersetzen?",
