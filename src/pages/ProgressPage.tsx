@@ -54,7 +54,13 @@ export function ProgressPage() {
     <>
       <div className="stack" style={{ gap: 4 }}>
         <span className="eyebrow">{t.progressEyebrow}</span>
-        <h1>{t.progressTitle}</h1>
+        <div className="row" style={{ gap: 8, alignItems: "center" }}>
+          <h1>{t.progressTitle}</h1>
+          <span className="spacer" />
+          <button type="button" className="btn print-hide" onClick={() => window.print()}>
+            {t.progressPrint}
+          </button>
+        </div>
         <p className="muted small">
           <span className="badge badge--green">{t.kpiLearned}</span> {t.progressLegendMid}{" "}
           <span className="badge badge--blue">{t.kpiSeen}</span> · <span className="badge badge--red">{t.kpiWeak}</span>
@@ -91,7 +97,7 @@ export function ProgressPage() {
           </section>
         ))}
       </div>
-      <section className="card stack" aria-labelledby="backup-h">
+      <section className="card stack print-hide" aria-labelledby="backup-h">
         <h2 id="backup-h">{t.backupTitle}</h2>
         <p className="muted small">{t.backupIntro}</p>
         <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
@@ -124,12 +130,12 @@ export function ProgressPage() {
           </p>
         )}
       </section>
-      <section className="card stack" aria-labelledby="appearance-h">
+      <section className="card stack print-hide" aria-labelledby="appearance-h">
         <h2 id="appearance-h">{t.appearance}</h2>
         <ThemeOptions />
       </section>
       <button
-        className="btn btn--danger"
+        className="btn btn--danger print-hide"
         onClick={() => {
           if (window.confirm(t.resetConfirm)) reset();
         }}

@@ -116,6 +116,7 @@ export interface UIStrings {
   backupIntro: string;
   backupExport: string;
   backupExportCsv: string;
+  progressPrint: string;
   backupCsvExported: string;
   backupImport: string;
   backupConfirm: string;
@@ -256,6 +257,7 @@ export const STRINGS: Record<Locale, UIStrings> = {
     backupIntro: "Export your progress and weak questions as JSON, or restore from a saved file.",
     backupExport: "Export JSON backup",
     backupExportCsv: "Export progress CSV",
+    progressPrint: "Print",
     backupCsvExported: "Progress CSV downloaded.",
     backupImport: "Import JSON backup",
     backupConfirm: "Replace your current progress with {count} saved question(s) from this backup?",
@@ -395,6 +397,7 @@ export const STRINGS: Record<Locale, UIStrings> = {
     backupIntro: "Sichere deinen Fortschritt und deine Schwachstellen als JSON oder stelle sie aus einer Datei wieder her.",
     backupExport: "JSON-Backup exportieren",
     backupExportCsv: "Fortschritt als CSV exportieren",
+    progressPrint: "Drucken",
     backupCsvExported: "Fortschritts-CSV heruntergeladen.",
     backupImport: "JSON-Backup importieren",
     backupConfirm: "Aktuellen Fortschritt durch {count} gespeicherte Frage(n) aus diesem Backup ersetzen?",
