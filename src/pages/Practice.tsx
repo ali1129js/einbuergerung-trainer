@@ -5,6 +5,7 @@ import { QuestionView } from "@/components/QuestionView";
 import { fill, practiceSetTitle } from "@/lib/i18n";
 import { isMastered, isWeak } from "@/lib/progress";
 import { PRACTICE_SETS, practiceSet } from "@/lib/practice";
+import { readQuestionParamFromLocation, syncQuestionParam } from "@/lib/questionUrl";
 import { QUESTIONS, TOPIC_LABEL } from "@/lib/questions";
 import { shuffle } from "@/lib/random";
 import type { Topic } from "@/schema";
@@ -13,8 +14,47 @@ import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
 
 export function PracticeIndex() {
-  const { progress } = useProgress();
+  const { progress, record } = useProgress();
   const { locale, t } = useLocale();
+  const byId = useMemo(() => new Map(QUESTIONS.map((q) => [q.id, q])), []);
+  const allIds = useMemo(() => new Set(QUESTIONS.map((q) => q.id)), []);
+  const [linkedId, setLinkedId] = useState<string | null>(() =>
+    readQuestionParamFromLocation(allIds),
+  );
+  const [linkedSelected, setLinkedSelected] = useState<number | undefined>(undefined);
+
+  const linkedQuestion = linkedId ? byId.get(linkedId) : undefined;
+  if (linkedQuestion) {
+    return (
+      <>
+        <div className="row">
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              syncQuestionParam(null);
+              setLinkedId(null);
+              setLinkedSelected(undefined);
+            }}
+          >
+            ← {t.backToTopics}
+          </button>
+        </div>
+        <QuestionView
+          key={linkedQuestion.id}
+          q={linkedQuestion}
+          label={t.practiceTitle}
+          selected={linkedSelected}
+          reveal={linkedSelected !== undefined}
+          onSelect={(i) => {
+            setLinkedSelected(i);
+            record(linkedQuestion.id, i === linkedQuestion.answerIndex);
+          }}
+        />
+      </>
+    );
+  }
+
   return (
     <>
       <div className="stack" style={{ gap: 4 }}>
@@ -71,7 +111,12 @@ export function PracticeSession({ setKey }: { setKey: string }) {
     };
     return qs.map((q) => q.id).sort((a, b) => rank(a) - rank(b));
   });
-  const [pos, setPos] = useState(0);
+  const [pos, setPos] = useState(() => {
+    const linked = readQuestionParamFromLocation(new Set(order));
+    if (!linked) return 0;
+    const idx = order.indexOf(linked);
+    return idx >= 0 ? idx : 0;
+  });
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const byId = useMemo(() => new Map(QUESTIONS.map((q) => [q.id, q])), []);
 
