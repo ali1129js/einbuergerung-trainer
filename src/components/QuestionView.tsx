@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { formatQuestionText } from "@/lib/questionText";
 import type { Question } from "@/schema";
 import { fill } from "@/lib/i18n";
 import { imageUrl, TOPIC_LABEL } from "@/lib/questions";
@@ -26,6 +27,19 @@ export function QuestionView({
   const { locale, t } = useLocale();
   const topicName = locale === "de" ? q.topic : TOPIC_LABEL[q.topic];
   const pictureAlt = fill(t.pictureAlt, { id: q.id });
+  const [copyStatus, setCopyStatus] = useState("");
+  useEffect(() => setCopyStatus(""), [q.id]);
+  async function copyQuestion() {
+    const baseUrl = typeof window === "undefined" ? "" : window.location.origin + window.location.pathname;
+    const text = formatQuestionText(q, locale, { reveal, baseUrl });
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyStatus(t.copyQuestionDone);
+    } catch {
+      setCopyStatus(t.copyQuestionFailed);
+    }
+  }
   useEffect(() => {
     if (!onSelect && !onNext) return;
     function onKeyDown(event: KeyboardEvent) {
@@ -72,6 +86,9 @@ export function QuestionView({
         <span className="badge badge--blue" lang={locale === "de" ? "de" : undefined}>
           {topicName}
         </span>
+        <button type="button" className="btn" onClick={() => void copyQuestion()}>
+          {t.copyQuestion}
+        </button>
       </div>
       <p className="q-text" lang="de">
         {q.question}
@@ -125,7 +142,10 @@ export function QuestionView({
           <ExplanationBox q={q} />
         </>
       )}
-          {(onSelect || onNext) && <p className="small muted">{t.keyboardHint}</p>}
+      <p className="small muted" role="status" aria-live="polite">
+        {copyStatus}
+      </p>
+      {(onSelect || onNext) && <p className="small muted">{t.keyboardHint}</p>}
     </article>
   );
 }

@@ -151,6 +151,9 @@ export interface UIStrings {
   shortcutNext: string;
   shortcutHelp: string;
   shortcutClose: string;
+  copyQuestion: string;
+  copyQuestionDone: string;
+  copyQuestionFailed: string;
 }
 
 export const STRINGS: Record<Locale, UIStrings> = {
@@ -302,6 +305,9 @@ export const STRINGS: Record<Locale, UIStrings> = {
     shortcutNext: "Next question",
     shortcutHelp: "Open or close this dialog",
     shortcutClose: "Close dialog",
+    copyQuestion: "Copy",
+    copyQuestionDone: "Question copied.",
+    copyQuestionFailed: "Could not copy the question.",
   },
   de: {
     language: "Sprache",
@@ -452,6 +458,9 @@ export const STRINGS: Record<Locale, UIStrings> = {
     shortcutNext: "Nächste Frage",
     shortcutHelp: "Diese Hilfe öffnen oder schließen",
     shortcutClose: "Dialog schließen",
+    copyQuestion: "Kopieren",
+    copyQuestionDone: "Frage kopiert.",
+    copyQuestionFailed: "Frage konnte nicht kopiert werden.",
   },
 };
 
