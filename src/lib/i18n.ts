@@ -154,6 +154,8 @@ export interface UIStrings {
   copyQuestion: string;
   copyQuestionDone: string;
   copyQuestionFailed: string;
+  weakDownloadMarkdown: string;
+  weakDownloadedMarkdown: string;
 }
 
 export const STRINGS: Record<Locale, UIStrings> = {
@@ -308,6 +310,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     copyQuestion: "Copy",
     copyQuestionDone: "Question copied.",
     copyQuestionFailed: "Could not copy the question.",
+    weakDownloadMarkdown: "Download .md",
+    weakDownloadedMarkdown: "Weak questions downloaded as Markdown.",
   },
   de: {
     language: "Sprache",
@@ -461,6 +465,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     copyQuestion: "Kopieren",
     copyQuestionDone: "Frage kopiert.",
     copyQuestionFailed: "Frage konnte nicht kopiert werden.",
+    weakDownloadMarkdown: "Als .md herunterladen",
+    weakDownloadedMarkdown: "Schwachstellen als Markdown heruntergeladen.",
   },
 };
 

@@ -4,13 +4,24 @@ import { QuestionView } from "@/components/QuestionView";
 import { fill } from "@/lib/i18n";
 import { answerWeak, MASTERED_STREAK, startWeakSession, weakIds, weakSessionDone, type WeakSession } from "@/lib/progress";
 import { BY_ID } from "@/lib/questions";
+import { downloadWeakMarkdown } from "@/lib/weakMarkdown";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
 
 export function WeakList() {
   const { progress } = useProgress();
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const ids = weakIds(progress);
+  const [downloadStatus, setDownloadStatus] = useState("");
+
+  function handleDownloadMarkdown(): void {
+    const baseUrl =
+      typeof window !== "undefined"
+        ? `${window.location.origin}${window.location.pathname}#/practice`
+        : "";
+    downloadWeakMarkdown(ids, BY_ID, progress, locale, { baseUrl });
+    setDownloadStatus(t.weakDownloadedMarkdown);
+  }
   return (
     <>
       <div className="stack" style={{ gap: 4 }}>
@@ -22,9 +33,19 @@ export function WeakList() {
         <p className="note">{t.weakEmpty}</p>
       ) : (
         <>
-          <Link href="/weak/practice" className="btn btn--green btn--block">
-            {fill(t.practiseWeak, { count: ids.length })}
-          </Link>
+          <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+            <Link href="/weak/practice" className="btn btn--green" style={{ flex: 1 }}>
+              {fill(t.practiseWeak, { count: ids.length })}
+            </Link>
+            <button type="button" className="btn" onClick={handleDownloadMarkdown}>
+              {t.weakDownloadMarkdown}
+            </button>
+          </div>
+          {downloadStatus && (
+            <p role="status" aria-live="polite" className="small muted">
+              {downloadStatus}
+            </p>
+          )}
           <div className="card" style={{ padding: 0 }}>
             <table>
               <thead>
