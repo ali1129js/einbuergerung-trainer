@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { QuestionView } from "@/components/QuestionView";
 import { fill } from "@/lib/i18n";
 import { answerWeak, MASTERED_STREAK, startWeakSession, weakIds, weakSessionDone, type WeakSession } from "@/lib/progress";
 import { BY_ID } from "@/lib/questions";
+import { buildWeakRows, filterAndSortWeakRows, isWeakSort, type WeakSort } from "@/lib/weakFilter";
 import { downloadWeakMarkdown } from "@/lib/weakMarkdown";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
@@ -13,6 +14,13 @@ export function WeakList() {
   const { locale, t } = useLocale();
   const ids = weakIds(progress);
   const [downloadStatus, setDownloadStatus] = useState("");
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<WeakSort>("default");
+  const rows = useMemo(
+    () => buildWeakRows(ids, BY_ID, (id) => progress.entries[id]?.wrong ?? 0),
+    [ids, progress],
+  );
+  const visible = useMemo(() => filterAndSortWeakRows(rows, query, sort), [rows, query, sort]);
 
   function handleDownloadMarkdown(): void {
     const baseUrl =
@@ -41,11 +49,43 @@ export function WeakList() {
               {t.weakDownloadMarkdown}
             </button>
           </div>
+          <div className="row weak-tools" style={{ gap: 8, flexWrap: "wrap", alignItems: "flex-end" }}>
+            <label className="stack" style={{ gap: 4, flex: 2, minWidth: 220 }}>
+              <span className="small">{t.weakSearchLabel}</span>
+              <input
+                type="search"
+                className="input"
+                value={query}
+                placeholder={t.weakSearchPlaceholder}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
+            <label className="stack" style={{ gap: 4, flex: 1, minWidth: 180 }}>
+              <span className="small">{t.weakSortLabel}</span>
+              <select
+                className="input"
+                value={sort}
+                onChange={(e) => {
+                  if (isWeakSort(e.target.value)) setSort(e.target.value);
+                }}
+              >
+                <option value="default">{t.weakSortDefault}</option>
+                <option value="misses">{t.weakSortMisses}</option>
+                <option value="number">{t.weakSortNumber}</option>
+              </select>
+            </label>
+          </div>
+          <p className="small muted" data-testid="weak-shown">
+            {fill(t.weakShown, { shown: visible.length, total: rows.length })}
+          </p>
           {downloadStatus && (
             <p role="status" aria-live="polite" className="small muted">
               {downloadStatus}
             </p>
           )}
+          {visible.length === 0 ? (
+            <p className="note">{t.weakNoMatch}</p>
+          ) : (
           <div className="card" style={{ padding: 0 }}>
             <table>
               <thead>
@@ -56,7 +96,7 @@ export function WeakList() {
                 </tr>
               </thead>
               <tbody>
-                {ids.map((id) => {
+                {visible.map(({ id }) => {
                   const q = BY_ID.get(id)!;
                   const e = progress.entries[id]!;
                   return (
@@ -77,6 +117,7 @@ export function WeakList() {
               </tbody>
             </table>
           </div>
+          )}
         </>
       )}
     </>

@@ -156,6 +156,14 @@ export interface UIStrings {
   copyQuestionFailed: string;
   weakDownloadMarkdown: string;
   weakDownloadedMarkdown: string;
+  weakSearchLabel: string;
+  weakSearchPlaceholder: string;
+  weakSortLabel: string;
+  weakSortDefault: string;
+  weakSortMisses: string;
+  weakSortNumber: string;
+  weakShown: string;
+  weakNoMatch: string;
 }
 
 export const STRINGS: Record<Locale, UIStrings> = {
@@ -312,6 +320,14 @@ export const STRINGS: Record<Locale, UIStrings> = {
     copyQuestionFailed: "Could not copy the question.",
     weakDownloadMarkdown: "Download .md",
     weakDownloadedMarkdown: "Weak questions downloaded as Markdown.",
+    weakSearchLabel: "Search weak questions",
+    weakSearchPlaceholder: "Number or word, e.g. G12 or Berlin",
+    weakSortLabel: "Sort by",
+    weakSortDefault: "Default order",
+    weakSortMisses: "Most misses first",
+    weakSortNumber: "Question number",
+    weakShown: "{shown} of {total} shown",
+    weakNoMatch: "No weak question matches your search.",
   },
   de: {
     language: "Sprache",
@@ -467,6 +483,14 @@ export const STRINGS: Record<Locale, UIStrings> = {
     copyQuestionFailed: "Frage konnte nicht kopiert werden.",
     weakDownloadMarkdown: "Als .md herunterladen",
     weakDownloadedMarkdown: "Schwachstellen als Markdown heruntergeladen.",
+    weakSearchLabel: "Schwachstellen durchsuchen",
+    weakSearchPlaceholder: "Nummer oder Wort, z. B. G12 oder Berlin",
+    weakSortLabel: "Sortieren nach",
+    weakSortDefault: "Standardreihenfolge",
+    weakSortMisses: "Meiste Fehler zuerst",
+    weakSortNumber: "Fragennummer",
+    weakShown: "{shown} von {total} angezeigt",
+    weakNoMatch: "Keine Schwachstelle passt zu deiner Suche.",
   },
 };
 

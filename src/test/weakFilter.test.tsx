@@ -1,0 +1,117 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { Router } from "wouter";
+import {
+  buildWeakRows,
+  compareQuestionIds,
+  filterAndSortWeakRows,
+  normalizeSearch,
+  type WeakRow,
+} from "@/lib/weakFilter";
+import { emptyProgress, recordAnswer, weakIds } from "@/lib/progress";
+import { saveProgress, browserKV } from "@/lib/storage";
+import { BY_ID, QUESTIONS } from "@/lib/questions";
+import { WeakList } from "@/pages/Weak";
+import { LocaleProvider } from "@/state/LocaleContext";
+import { ProgressProvider } from "@/state/ProgressContext";
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
+
+const rows: WeakRow[] = [
+  { id: "G10", text: "Wie heißt die Hauptstadt von Deutschland?", wrong: 1 },
+  { id: "G2", text: "Welche Farben hat die deutsche Flagge?", wrong: 3 },
+  { id: "BB1", text: "Wie heißt die Hauptstadt von Berlin?", wrong: 3 },
+  { id: "G1", text: "Übung macht den Meister", wrong: 2 },
+];
+
+describe("weakFilter (EINB-20)", () => {
+  it("normalizes case and accents", () => {
+    expect(normalizeSearch("  ÜBUNG ")).toBe("ubung");
+  });
+
+  it("searches by id or question text, all words must match", () => {
+    expect(filterAndSortWeakRows(rows, "g2", "default").map((r) => r.id)).toEqual(["G2"]);
+    expect(filterAndSortWeakRows(rows, "hauptstadt", "default").map((r) => r.id)).toEqual(["G10", "BB1"]);
+    expect(filterAndSortWeakRows(rows, "hauptstadt berlin", "default").map((r) => r.id)).toEqual(["BB1"]);
+    expect(filterAndSortWeakRows(rows, "ubung", "default").map((r) => r.id)).toEqual(["G1"]);
+    expect(filterAndSortWeakRows(rows, "   ", "default")).toHaveLength(4);
+  });
+
+  it("sorts by misses (ties by question number) and by natural question number", () => {
+    expect(filterAndSortWeakRows(rows, "", "misses").map((r) => r.id)).toEqual(["BB1", "G2", "G1", "G10"]);
+    expect(filterAndSortWeakRows(rows, "", "number").map((r) => r.id)).toEqual(["BB1", "G1", "G2", "G10"]);
+    expect(filterAndSortWeakRows(rows, "", "default").map((r) => r.id)).toEqual(rows.map((r) => r.id));
+    expect(compareQuestionIds("G9", "G10")).toBeLessThan(0);
+  });
+
+  it("builds rows from real questions and skips unknown ids", () => {
+    const q = QUESTIONS[0]!;
+    const built = buildWeakRows([q.id, "G999"], BY_ID, () => 2);
+    expect(built).toEqual([{ id: q.id, text: q.question, wrong: 2 }]);
+  });
+});
+
+describe("WeakList search and sort (EINB-20)", () => {
+  function seed() {
+    let p = emptyProgress();
+    for (const q of QUESTIONS.slice(0, 4)) {
+      p = recordAnswer(p, q.id, false, 1000);
+    }
+    saveProgress(browserKV(), p);
+    return weakIds(p);
+  }
+
+  function renderWeak(locale: "en" | "de") {
+    localStorage.setItem("einb-trainer.locale.v1", JSON.stringify(locale));
+    return render(
+      <LocaleProvider>
+        <ProgressProvider>
+          <Router>
+            <WeakList />
+          </Router>
+        </ProgressProvider>
+      </LocaleProvider>,
+    );
+  }
+
+  const shownIds = () =>
+    screen
+      .getAllByRole("row")
+      .slice(1)
+      .map((tr) => within(tr).getAllByRole("cell")[0]?.querySelector(".badge")?.textContent ?? "");
+
+  it("filters and sorts the table in English", () => {
+    const ids = seed();
+    expect(ids.length).toBe(4);
+    renderWeak("en");
+    expect(screen.getByTestId("weak-shown").textContent).toBe("4 of 4 shown");
+
+    const target = ids[2]!;
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search weak questions" }), { target: { value: target } });
+    expect(shownIds()).toEqual([target]);
+    expect(screen.getByTestId("weak-shown").textContent).toBe("1 of 4 shown");
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search weak questions" }), {
+      target: { value: "zzzz-no-match" },
+    });
+    expect(screen.getByText("No weak question matches your search.")).toBeTruthy();
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search weak questions" }), { target: { value: "" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Sort by" }), { target: { value: "number" } });
+    const byNumber = [...ids].sort(compareQuestionIds);
+    expect(shownIds()).toEqual(byNumber);
+  });
+
+  it("shows German labels", () => {
+    seed();
+    renderWeak("de");
+    expect(screen.getByRole("searchbox", { name: "Schwachstellen durchsuchen" })).toBeTruthy();
+    expect(screen.getByRole("combobox", { name: "Sortieren nach" })).toBeTruthy();
+    expect(screen.getByRole("option", { name: "Meiste Fehler zuerst" })).toBeTruthy();
+    expect(screen.getByTestId("weak-shown").textContent).toBe("4 von 4 angezeigt");
+  });
+});
