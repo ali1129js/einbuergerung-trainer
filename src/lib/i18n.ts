@@ -84,6 +84,9 @@ export interface UIStrings {
   passed: string;
   notPassed: string;
   resultMeta: string;
+  mockCopyResult: string;
+  mockCopiedResult: string;
+  mockCopyResultFailed: string;
   newMock: string;
   reviewMistakes: string;
   noMistakes: string;
@@ -255,6 +258,9 @@ export const STRINGS: Record<Locale, UIStrings> = {
     passed: "Passed ✓",
     notPassed: "Not passed yet",
     resultMeta: "Pass mark {pass} · time {time} · {answered} answered",
+    mockCopyResult: "Copy result",
+    mockCopiedResult: "Copied",
+    mockCopyResultFailed: "Could not copy the result.",
     newMock: "New mock test",
     reviewMistakes: "Review of mistakes",
     noMistakes: "No mistakes. Excellent!",
@@ -424,6 +430,9 @@ export const STRINGS: Record<Locale, UIStrings> = {
     passed: "Bestanden ✓",
     notPassed: "Noch nicht bestanden",
     resultMeta: "Bestehensgrenze {pass} · Zeit {time} · {answered} beantwortet",
+    mockCopyResult: "Ergebnis kopieren",
+    mockCopiedResult: "Kopiert",
+    mockCopyResultFailed: "Ergebnis konnte nicht kopiert werden.",
     newMock: "Neuer Probetest",
     reviewMistakes: "Fehlerüberblick",
     noMistakes: "Keine Fehler. Sehr gut!",

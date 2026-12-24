@@ -12,6 +12,7 @@ import {
   remainingMs,
   scoreMockTest,
 } from "@/lib/mockTest";
+import { formatMockResultText } from "@/lib/mockResultText";
 import { loadMock, saveMock, type MockState } from "@/lib/mockStore";
 import { BY_ID, QUESTIONS } from "@/lib/questions";
 import { browserKV } from "@/lib/storage";
@@ -149,9 +150,20 @@ function confirmFinish(s: MockState, answered: number, finish: (s: MockState, at
 }
 
 function MockResultView({ state, onRestart }: { state: MockState; onRestart: () => void }) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const [copyStatus, setCopyStatus] = useState("");
   const r = scoreMockTest(state.ids, state.answers, BY_ID);
   const took = (state.finishedAt ?? state.startedAt) - state.startedAt;
+  async function handleCopyResult(): Promise<void> {
+    const text = formatMockResultText({ result: r, ids: state.ids, tookMs: took }, locale);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(text);
+      setCopyStatus(t.mockCopiedResult);
+    } catch {
+      setCopyStatus(t.mockCopyResultFailed);
+    }
+  }
   return (
     <>
       <section className="card stack" style={{ alignItems: "center", textAlign: "center" }}>
@@ -170,7 +182,13 @@ function MockResultView({ state, onRestart }: { state: MockState; onRestart: () 
           <Link href="/weak" className="btn">
             {t.navWeak}
           </Link>
+          <button type="button" className="btn" onClick={handleCopyResult}>
+            {t.mockCopyResult}
+          </button>
         </div>
+        <p role="status" aria-live="polite" className="small muted" data-testid="mock-copy-status">
+          {copyStatus}
+        </p>
       </section>
       <h2>
         {t.reviewMistakes}{" "}
