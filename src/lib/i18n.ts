@@ -164,6 +164,8 @@ export interface UIStrings {
   weakSortNumber: string;
   weakShown: string;
   weakNoMatch: string;
+  weakTopicLabel: string;
+  weakTopicAll: string;
 }
 
 export const STRINGS: Record<Locale, UIStrings> = {
@@ -328,6 +330,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     weakSortNumber: "Question number",
     weakShown: "{shown} of {total} shown",
     weakNoMatch: "No weak question matches your search.",
+    weakTopicLabel: "Topic",
+    weakTopicAll: "All topics",
   },
   de: {
     language: "Sprache",
@@ -491,6 +495,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     weakSortNumber: "Fragennummer",
     weakShown: "{shown} von {total} angezeigt",
     weakNoMatch: "Keine Schwachstelle passt zu deiner Suche.",
+    weakTopicLabel: "Thema",
+    weakTopicAll: "Alle Themen",
   },
 };
 

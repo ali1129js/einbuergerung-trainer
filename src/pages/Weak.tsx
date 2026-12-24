@@ -4,7 +4,17 @@ import { QuestionView } from "@/components/QuestionView";
 import { fill } from "@/lib/i18n";
 import { answerWeak, MASTERED_STREAK, startWeakSession, weakIds, weakSessionDone, type WeakSession } from "@/lib/progress";
 import { BY_ID } from "@/lib/questions";
-import { buildWeakRows, filterAndSortWeakRows, isWeakSort, type WeakSort } from "@/lib/weakFilter";
+import {
+  ALL_TOPICS,
+  buildWeakRows,
+  filterAndSortWeakRows,
+  isWeakSort,
+  isWeakTopicFilter,
+  type WeakSort,
+  type WeakTopicFilter,
+} from "@/lib/weakFilter";
+import { TOPIC_LABEL } from "@/lib/questions";
+import { TOPICS } from "@/schema";
 import { downloadWeakMarkdown } from "@/lib/weakMarkdown";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
@@ -16,11 +26,12 @@ export function WeakList() {
   const [downloadStatus, setDownloadStatus] = useState("");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<WeakSort>("default");
+  const [topic, setTopic] = useState<WeakTopicFilter>(ALL_TOPICS);
   const rows = useMemo(
     () => buildWeakRows(ids, BY_ID, (id) => progress.entries[id]?.wrong ?? 0),
     [ids, progress],
   );
-  const visible = useMemo(() => filterAndSortWeakRows(rows, query, sort), [rows, query, sort]);
+  const visible = useMemo(() => filterAndSortWeakRows(rows, query, sort, topic), [rows, query, sort, topic]);
 
   function handleDownloadMarkdown(): void {
     const baseUrl =
@@ -59,6 +70,23 @@ export function WeakList() {
                 placeholder={t.weakSearchPlaceholder}
                 onChange={(e) => setQuery(e.target.value)}
               />
+            </label>
+            <label className="stack" style={{ gap: 4, flex: 1, minWidth: 180 }}>
+              <span className="small">{t.weakTopicLabel}</span>
+              <select
+                className="input"
+                value={topic}
+                onChange={(e) => {
+                  if (isWeakTopicFilter(e.target.value)) setTopic(e.target.value);
+                }}
+              >
+                <option value={ALL_TOPICS}>{t.weakTopicAll}</option>
+                {TOPICS.map((tp) => (
+                  <option key={tp} value={tp}>
+                    {locale === "de" ? tp : TOPIC_LABEL[tp]}
+                  </option>
+                ))}
+              </select>
             </label>
             <label className="stack" style={{ gap: 4, flex: 1, minWidth: 180 }}>
               <span className="small">{t.weakSortLabel}</span>

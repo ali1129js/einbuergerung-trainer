@@ -6,9 +6,11 @@ import {
   buildWeakRows,
   compareQuestionIds,
   filterAndSortWeakRows,
+  isWeakTopicFilter,
   normalizeSearch,
   type WeakRow,
 } from "@/lib/weakFilter";
+import { TOPICS } from "@/schema";
 import { emptyProgress, recordAnswer, weakIds } from "@/lib/progress";
 import { saveProgress, browserKV } from "@/lib/storage";
 import { BY_ID, QUESTIONS } from "@/lib/questions";
@@ -22,10 +24,10 @@ afterEach(() => {
 });
 
 const rows: WeakRow[] = [
-  { id: "G10", text: "Wie heißt die Hauptstadt von Deutschland?", wrong: 1 },
-  { id: "G2", text: "Welche Farben hat die deutsche Flagge?", wrong: 3 },
-  { id: "BB1", text: "Wie heißt die Hauptstadt von Berlin?", wrong: 3 },
-  { id: "G1", text: "Übung macht den Meister", wrong: 2 },
+  { id: "G10", text: "Wie heißt die Hauptstadt von Deutschland?", wrong: 1, topic: "Politik/Demokratie" },
+  { id: "G2", text: "Welche Farben hat die deutsche Flagge?", wrong: 3, topic: "Gesellschaft" },
+  { id: "BB1", text: "Wie heißt die Hauptstadt von Berlin?", wrong: 3, topic: "Bundesländer" },
+  { id: "G1", text: "Übung macht den Meister", wrong: 2, topic: "Politik/Demokratie" },
 ];
 
 describe("weakFilter (EINB-20)", () => {
@@ -51,7 +53,7 @@ describe("weakFilter (EINB-20)", () => {
   it("builds rows from real questions and skips unknown ids", () => {
     const q = QUESTIONS[0]!;
     const built = buildWeakRows([q.id, "G999"], BY_ID, () => 2);
-    expect(built).toEqual([{ id: q.id, text: q.question, wrong: 2 }]);
+    expect(built).toEqual([{ id: q.id, text: q.question, wrong: 2, topic: q.topic }]);
   });
 });
 
@@ -113,5 +115,95 @@ describe("WeakList search and sort (EINB-20)", () => {
     expect(screen.getByRole("combobox", { name: "Sortieren nach" })).toBeTruthy();
     expect(screen.getByRole("option", { name: "Meiste Fehler zuerst" })).toBeTruthy();
     expect(screen.getByTestId("weak-shown").textContent).toBe("4 von 4 angezeigt");
+  });
+});
+
+describe("weakFilter topic filter (EINB-21)", () => {
+  it("keeps only rows of the chosen topic, or all rows for all", () => {
+    expect(filterAndSortWeakRows(rows, "", "default", "Politik/Demokratie").map((r) => r.id)).toEqual(["G10", "G1"]);
+    expect(filterAndSortWeakRows(rows, "", "default", "Bundesländer").map((r) => r.id)).toEqual(["BB1"]);
+    expect(filterAndSortWeakRows(rows, "", "default", "all")).toHaveLength(4);
+    expect(filterAndSortWeakRows(rows, "", "default", "Europa")).toEqual([]);
+  });
+
+  it("works together with search and sort", () => {
+    expect(filterAndSortWeakRows(rows, "hauptstadt", "default", "Politik/Demokratie").map((r) => r.id)).toEqual(["G10"]);
+    expect(filterAndSortWeakRows(rows, "", "number", "Politik/Demokratie").map((r) => r.id)).toEqual(["G1", "G10"]);
+    expect(filterAndSortWeakRows(rows, "", "misses", "Politik/Demokratie").map((r) => r.id)).toEqual(["G1", "G10"]);
+  });
+
+  it("accepts only all or one of the 8 topics", () => {
+    expect(isWeakTopicFilter("all")).toBe(true);
+    expect(isWeakTopicFilter("Bundesländer")).toBe(true);
+    expect(isWeakTopicFilter("Sport")).toBe(false);
+    expect(TOPICS).toHaveLength(8);
+  });
+});
+
+describe("WeakList topic filter (EINB-21)", () => {
+  function seed() {
+    let p = emptyProgress();
+    for (const q of QUESTIONS.slice(0, 4)) {
+      p = recordAnswer(p, q.id, false, 1000);
+    }
+    saveProgress(browserKV(), p);
+  }
+
+  function renderWeak(locale: "en" | "de") {
+    localStorage.setItem("einb-trainer.locale.v1", JSON.stringify(locale));
+    return render(
+      <LocaleProvider>
+        <ProgressProvider>
+          <Router>
+            <WeakList />
+          </Router>
+        </ProgressProvider>
+      </LocaleProvider>,
+    );
+  }
+
+  const shownIds = () =>
+    screen
+      .queryAllByRole("row")
+      .slice(1)
+      .map((tr) => within(tr).getAllByRole("cell")[0]?.querySelector(".badge")?.textContent ?? "");
+
+  it("filters the table by topic together with search and sort (English)", () => {
+    seed();
+    renderWeak("en");
+    const topicSelect = screen.getByRole("combobox", { name: "Topic" }) as HTMLSelectElement;
+    expect(topicSelect.value).toBe("all");
+    expect(within(topicSelect).getAllByRole("option")).toHaveLength(9);
+
+    fireEvent.change(topicSelect, { target: { value: "Recht" } });
+    expect(shownIds().sort()).toEqual(["G3", "G4"]);
+    expect(screen.getByTestId("weak-shown").textContent).toBe("2 of 4 shown");
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Sort by" }), { target: { value: "number" } });
+    expect(shownIds()).toEqual(["G3", "G4"]);
+
+    fireEvent.change(topicSelect, { target: { value: "Geschichte" } });
+    expect(shownIds()).toEqual([]);
+    expect(screen.getByText("No weak question matches your search.")).toBeTruthy();
+
+    fireEvent.change(topicSelect, { target: { value: "all" } });
+    expect(shownIds()).toHaveLength(4);
+  });
+
+  it("shows German topic labels", () => {
+    seed();
+    renderWeak("de");
+    const topicSelect = screen.getByRole("combobox", { name: "Thema" });
+    expect(within(topicSelect).getByRole("option", { name: "Alle Themen" })).toBeTruthy();
+    expect(within(topicSelect).getByRole("option", { name: "Bundesländer" })).toBeTruthy();
+    fireEvent.change(topicSelect, { target: { value: "Recht" } });
+    expect(shownIds().sort()).toEqual(["G3", "G4"]);
+  });
+
+  it("shows English topic labels", () => {
+    seed();
+    renderWeak("en");
+    const topicSelect = screen.getByRole("combobox", { name: "Topic" });
+    expect(within(topicSelect).getByRole("option", { name: "Federal states & Brandenburg" })).toBeTruthy();
   });
 });
