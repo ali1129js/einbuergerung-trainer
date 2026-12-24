@@ -3,7 +3,7 @@ import { TopicBar } from "@/components/AppShell";
 import { ThemeOptions } from "@/components/ThemePicker";
 import { downloadProgressBackup, parseProgressBackup } from "@/lib/backup";
 import { downloadProgressCsv } from "@/lib/progressCsv";
-import { formatProgressMarkdown } from "@/lib/progressMarkdown";
+import { downloadProgressMarkdown, formatProgressMarkdown } from "@/lib/progressMarkdown";
 import { fill } from "@/lib/i18n";
 import { topicStats } from "@/lib/progress";
 import { QUESTIONS, TOPIC_LABEL } from "@/lib/questions";
@@ -16,6 +16,7 @@ export function ProgressPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [backupNotice, setBackupNotice] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [copyStatus, setCopyStatus] = useState<string>("");
+  const [downloadStatus, setDownloadStatus] = useState<string>("");
 
   const stats = topicStats(QUESTIONS, progress);
   const sum = stats.reduce(
@@ -30,6 +31,11 @@ export function ProgressPage() {
     } catch {
       setCopyStatus(t.progressCopyFailed);
     }
+  }
+
+  function handleDownloadMarkdown(): void {
+    downloadProgressMarkdown(QUESTIONS, progress, locale);
+    setDownloadStatus(t.progressDownloadedMarkdown);
   }
 
   function handleExport(): void {
@@ -77,6 +83,9 @@ export function ProgressPage() {
           >
             {t.progressCopyMarkdown}
           </button>
+          <button type="button" className="btn print-hide" onClick={handleDownloadMarkdown}>
+            {t.progressDownloadMarkdown}
+          </button>
           <button type="button" className="btn print-hide" onClick={() => window.print()}>
             {t.progressPrint}
           </button>
@@ -84,6 +93,11 @@ export function ProgressPage() {
         {copyStatus && (
           <p role="status" aria-live="polite" className="muted small print-hide">
             {copyStatus}
+          </p>
+        )}
+        {downloadStatus && (
+          <p role="status" aria-live="polite" className="muted small print-hide">
+            {downloadStatus}
           </p>
         )}
         <p className="muted small">
