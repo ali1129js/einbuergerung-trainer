@@ -170,6 +170,7 @@ export interface UIStrings {
   weakNoMatch: string;
   weakTopicLabel: string;
   weakTopicAll: string;
+  weakClearFilters: string;
 }
 
 export const STRINGS: Record<Locale, UIStrings> = {
@@ -340,6 +341,7 @@ export const STRINGS: Record<Locale, UIStrings> = {
     weakNoMatch: "No weak question matches your search.",
     weakTopicLabel: "Topic",
     weakTopicAll: "All topics",
+    weakClearFilters: "Clear filters",
   },
   de: {
     language: "Sprache",
@@ -509,6 +511,7 @@ export const STRINGS: Record<Locale, UIStrings> = {
     weakNoMatch: "Keine Schwachstelle passt zu deiner Suche.",
     weakTopicLabel: "Thema",
     weakTopicAll: "Alle Themen",
+    weakClearFilters: "Filter zurücksetzen",
   },
 };
 

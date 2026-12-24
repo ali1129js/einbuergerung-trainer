@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { QuestionView } from "@/components/QuestionView";
 import { fill } from "@/lib/i18n";
@@ -27,6 +27,15 @@ export function WeakList() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<WeakSort>("default");
   const [topic, setTopic] = useState<WeakTopicFilter>(ALL_TOPICS);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const filtersActive = query !== "" || topic !== ALL_TOPICS || sort !== "default";
+
+  function handleClearFilters(): void {
+    setQuery("");
+    setTopic(ALL_TOPICS);
+    setSort("default");
+    searchRef.current?.focus();
+  }
   const rows = useMemo(
     () => buildWeakRows(ids, BY_ID, (id) => progress.entries[id]?.wrong ?? 0),
     [ids, progress],
@@ -64,6 +73,7 @@ export function WeakList() {
             <label className="stack" style={{ gap: 4, flex: 2, minWidth: 220 }}>
               <span className="small">{t.weakSearchLabel}</span>
               <input
+                ref={searchRef}
                 type="search"
                 className="input"
                 value={query}
@@ -102,6 +112,11 @@ export function WeakList() {
                 <option value="number">{t.weakSortNumber}</option>
               </select>
             </label>
+            {filtersActive && (
+              <button type="button" className="btn" onClick={handleClearFilters}>
+                {t.weakClearFilters}
+              </button>
+            )}
           </div>
           <p className="small muted" data-testid="weak-shown">
             {fill(t.weakShown, { shown: visible.length, total: rows.length })}
