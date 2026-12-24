@@ -1,10 +1,12 @@
 import { useRef, useState, type ChangeEvent } from "react";
+import { Link } from "wouter";
 import { TopicBar } from "@/components/AppShell";
 import { ThemeOptions } from "@/components/ThemePicker";
 import { downloadProgressBackup, parseProgressBackup } from "@/lib/backup";
 import { downloadProgressCsv } from "@/lib/progressCsv";
 import { downloadProgressMarkdown, formatProgressMarkdown } from "@/lib/progressMarkdown";
 import { fill } from "@/lib/i18n";
+import { TOPIC_SLUG } from "@/lib/practice";
 import { topicStats } from "@/lib/progress";
 import { QUESTIONS, TOPIC_LABEL } from "@/lib/questions";
 import { useLocale } from "@/state/LocaleContext";
@@ -133,6 +135,17 @@ export function ProgressPage() {
                 accuracy: s.accuracy === null ? "–" : `${s.accuracy} %`,
               })}
             </span>
+            <div className="row print-hide">
+              <Link
+                href={`/practice/${TOPIC_SLUG[s.topic]}`}
+                className="btn"
+                aria-label={fill(t.progressPractiseTopicAria, {
+                  topic: locale === "en" ? `${s.topic} (${TOPIC_LABEL[s.topic]})` : s.topic,
+                })}
+              >
+                {t.progressPractiseTopic}
+              </Link>
+            </div>
           </section>
         ))}
       </div>

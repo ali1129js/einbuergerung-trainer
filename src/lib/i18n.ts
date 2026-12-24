@@ -122,6 +122,8 @@ export interface UIStrings {
   progressCopyFailed: string;
   progressDownloadMarkdown: string;
   progressDownloadedMarkdown: string;
+  progressPractiseTopic: string;
+  progressPractiseTopicAria: string;
   backupCsvExported: string;
   backupImport: string;
   backupConfirm: string;
@@ -290,6 +292,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     progressCopyFailed: "Could not copy progress summary.",
     progressDownloadMarkdown: "Download .md",
     progressDownloadedMarkdown: "Progress summary downloaded as Markdown.",
+    progressPractiseTopic: "Practise this topic",
+    progressPractiseTopicAria: "Practise this topic: {topic}",
     backupCsvExported: "Progress CSV downloaded.",
     backupImport: "Import JSON backup",
     backupConfirm: "Replace your current progress with {count} saved question(s) from this backup?",
@@ -457,6 +461,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     progressCopyFailed: "Fortschritt konnte nicht kopiert werden.",
     progressDownloadMarkdown: "Als .md herunterladen",
     progressDownloadedMarkdown: "Fortschritt als Markdown heruntergeladen.",
+    progressPractiseTopic: "Thema üben",
+    progressPractiseTopicAria: "Thema üben: {topic}",
     backupCsvExported: "Fortschritts-CSV heruntergeladen.",
     backupImport: "JSON-Backup importieren",
     backupConfirm: "Aktuellen Fortschritt durch {count} gespeicherte Frage(n) aus diesem Backup ersetzen?",
