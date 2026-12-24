@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { QuestionView } from "@/components/QuestionView";
 import { fill } from "@/lib/i18n";
@@ -15,7 +15,7 @@ import {
 } from "@/lib/weakFilter";
 import { TOPIC_LABEL } from "@/lib/questions";
 import { TOPICS } from "@/schema";
-import { downloadWeakMarkdown } from "@/lib/weakMarkdown";
+import { downloadWeakMarkdown, formatWeakMarkdown } from "@/lib/weakMarkdown";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
 
@@ -24,6 +24,10 @@ export function WeakList() {
   const { locale, t } = useLocale();
   const ids = weakIds(progress);
   const [downloadStatus, setDownloadStatus] = useState("");
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(copyTimer.current), []);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<WeakSort>("default");
   const [topic, setTopic] = useState<WeakTopicFilter>(ALL_TOPICS);
@@ -42,13 +46,30 @@ export function WeakList() {
   );
   const visible = useMemo(() => filterAndSortWeakRows(rows, query, sort, topic), [rows, query, sort, topic]);
 
+  function practiceBaseUrl(): string {
+    return typeof window !== "undefined"
+      ? `${window.location.origin}${window.location.pathname}#/practice`
+      : "";
+  }
+
   function handleDownloadMarkdown(): void {
-    const baseUrl =
-      typeof window !== "undefined"
-        ? `${window.location.origin}${window.location.pathname}#/practice`
-        : "";
-    downloadWeakMarkdown(ids, BY_ID, progress, locale, { baseUrl });
+    downloadWeakMarkdown(ids, BY_ID, progress, locale, { baseUrl: practiceBaseUrl() });
     setDownloadStatus(t.weakDownloadedMarkdown);
+  }
+
+  async function handleCopyMarkdown(): Promise<void> {
+    const md = formatWeakMarkdown(ids, BY_ID, progress, locale, { baseUrl: practiceBaseUrl() });
+    clearTimeout(copyTimer.current);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
+      await navigator.clipboard.writeText(md);
+      setCopied(true);
+      setDownloadStatus(t.weakCopiedMarkdown);
+      copyTimer.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+      setDownloadStatus(t.weakCopyMarkdownFailed);
+    }
   }
   return (
     <>
@@ -67,6 +88,9 @@ export function WeakList() {
             </Link>
             <button type="button" className="btn" onClick={handleDownloadMarkdown}>
               {t.weakDownloadMarkdown}
+            </button>
+            <button type="button" className="btn" onClick={handleCopyMarkdown}>
+              {copied ? t.weakCopiedShort : t.weakCopyMarkdown}
             </button>
           </div>
           <div className="row weak-tools" style={{ gap: 8, flexWrap: "wrap", alignItems: "flex-end" }}>

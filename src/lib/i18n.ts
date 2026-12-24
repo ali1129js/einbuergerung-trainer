@@ -163,6 +163,10 @@ export interface UIStrings {
   copyQuestionFailed: string;
   weakDownloadMarkdown: string;
   weakDownloadedMarkdown: string;
+  weakCopyMarkdown: string;
+  weakCopiedShort: string;
+  weakCopiedMarkdown: string;
+  weakCopyMarkdownFailed: string;
   weakSearchLabel: string;
   weakSearchPlaceholder: string;
   weakSortLabel: string;
@@ -337,6 +341,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     copyQuestionFailed: "Could not copy the question.",
     weakDownloadMarkdown: "Download .md",
     weakDownloadedMarkdown: "Weak questions downloaded as Markdown.",
+    weakCopyMarkdown: "Copy as Markdown",
+    weakCopiedShort: "Copied",
+    weakCopiedMarkdown: "Weak questions copied as Markdown.",
+    weakCopyMarkdownFailed: "Could not copy the weak questions.",
     weakSearchLabel: "Search weak questions",
     weakSearchPlaceholder: "Number or word, e.g. G12 or Berlin",
     weakSortLabel: "Sort by",
@@ -510,6 +518,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     copyQuestionFailed: "Frage konnte nicht kopiert werden.",
     weakDownloadMarkdown: "Als .md herunterladen",
     weakDownloadedMarkdown: "Schwachstellen als Markdown heruntergeladen.",
+    weakCopyMarkdown: "Als Markdown kopieren",
+    weakCopiedShort: "Kopiert",
+    weakCopiedMarkdown: "Schwachstellen als Markdown kopiert.",
+    weakCopyMarkdownFailed: "Schwachstellen konnten nicht kopiert werden.",
     weakSearchLabel: "Schwachstellen durchsuchen",
     weakSearchPlaceholder: "Nummer oder Wort, z. B. G12 oder Berlin",
     weakSortLabel: "Sortieren nach",
