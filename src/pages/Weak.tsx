@@ -15,6 +15,7 @@ import {
 } from "@/lib/weakFilter";
 import { TOPIC_LABEL } from "@/lib/questions";
 import { TOPICS } from "@/schema";
+import { buildQuestionSearch } from "@/lib/questionUrl";
 import { downloadWeakMarkdown, formatWeakMarkdown } from "@/lib/weakMarkdown";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
@@ -169,10 +170,16 @@ export function WeakList() {
                   return (
                     <tr key={id}>
                       <td>
-                        <span className="badge">{id}</span>{" "}
-                        <span lang="de" className="small">
-                          {q.question}
-                        </span>
+                        <Link
+                          href={`/practice${buildQuestionSearch(id)}`}
+                          className="weak-question-link"
+                          aria-label={fill(t.weakOpenQuestion, { id, question: q.question })}
+                        >
+                          <span className="badge">{id}</span>{" "}
+                          <span lang="de" className="small">
+                            {q.question}
+                          </span>
+                        </Link>
                       </td>
                       <td className="num">{e.wrong}×</td>
                       <td className="num">

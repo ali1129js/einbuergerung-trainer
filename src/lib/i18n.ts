@@ -178,6 +178,7 @@ export interface UIStrings {
   weakTopicLabel: string;
   weakTopicAll: string;
   weakClearFilters: string;
+  weakOpenQuestion: string;
 }
 
 export const STRINGS: Record<Locale, UIStrings> = {
@@ -356,6 +357,7 @@ export const STRINGS: Record<Locale, UIStrings> = {
     weakTopicLabel: "Topic",
     weakTopicAll: "All topics",
     weakClearFilters: "Clear filters",
+    weakOpenQuestion: "Open question {id}: {question}",
   },
   de: {
     language: "Sprache",
@@ -533,6 +535,7 @@ export const STRINGS: Record<Locale, UIStrings> = {
     weakTopicLabel: "Thema",
     weakTopicAll: "Alle Themen",
     weakClearFilters: "Filter zurücksetzen",
+    weakOpenQuestion: "Frage {id} öffnen: {question}",
   },
 };
 
