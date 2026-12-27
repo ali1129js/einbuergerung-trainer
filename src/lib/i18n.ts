@@ -77,6 +77,10 @@ export interface UIStrings {
   questionN: string;
   questionNAnswered: string;
   allQuestionsFinishEarly: string;
+  markForReview: string;
+  markedCount: string;
+  markedSuffix: string;
+  nextMarkedQuestion: string;
   finishTest: string;
   finishTestNow: string;
   finishConfirm: string;
@@ -257,6 +261,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     questionN: "Question {n}",
     questionNAnswered: "Question {n}, answered",
     allQuestionsFinishEarly: "All questions · finish early",
+    markForReview: "Mark for review",
+    markedCount: "Marked: {n}",
+    markedSuffix: ", marked",
+    nextMarkedQuestion: "Next marked question",
     finishTest: "Finish test",
     finishTestNow: "Finish test now",
     finishConfirm: "{open} question(s) not answered yet. Finish anyway?",
@@ -435,6 +443,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     questionN: "Frage {n}",
     questionNAnswered: "Frage {n}, beantwortet",
     allQuestionsFinishEarly: "Alle Fragen · früher beenden",
+    markForReview: "Zur Überprüfung markieren",
+    markedCount: "Markiert: {n}",
+    markedSuffix: ", markiert",
+    nextMarkedQuestion: "Nächste markierte Frage",
     finishTest: "Test beenden",
     finishTestNow: "Test jetzt beenden",
     finishConfirm: "{open} Frage(n) noch nicht beantwortet. Trotzdem beenden?",

@@ -647,3 +647,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   outline: 2px solid var(--accent-bg);
   outline-offset: 1px;
 }
+
+/* EINB-29: mock test questions marked for review */
+.qgrid-flag { font-size: 0.75rem; }

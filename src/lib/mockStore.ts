@@ -10,6 +10,8 @@ export const MockStateSchema = z.object({
   startedAt: z.number().int().nonnegative(),
   finishedAt: z.number().int().nonnegative().optional(),
   current: z.number().int().min(0).max(MOCK_TOTAL - 1),
+  /** EINB-29: questions marked for review. Older saved tests have no marks. */
+  flagged: z.array(z.string()).max(MOCK_TOTAL).optional(),
 });
 export type MockState = z.infer<typeof MockStateSchema>;
 

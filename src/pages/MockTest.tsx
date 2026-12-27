@@ -86,6 +86,18 @@ export function MockTest() {
     setState({ ...state, current: Math.min(MOCK_TOTAL - 1, Math.max(0, i)) });
     window.scrollTo(0, 0);
   };
+  // EINB-29: marks are only a reminder; they never change answers or scoring.
+  const flagged = state.flagged ?? [];
+  const isFlagged = flagged.includes(id);
+  const toggleFlag = () =>
+    setState({
+      ...state,
+      flagged: isFlagged ? flagged.filter((qid) => qid !== id) : [...flagged, id],
+    });
+  const markedIndexes = state.ids.flatMap((qid, i) => (flagged.includes(qid) ? [i] : []));
+  const otherMarked = markedIndexes.filter((i) => i !== state.current);
+  const nextMarked =
+    otherMarked.find((i) => i > state.current) ?? otherMarked[0];
   return (
     <>
       <div className="card row" style={{ padding: "10px 14px" }}>
@@ -94,6 +106,15 @@ export function MockTest() {
         </span>
         <span className="spacer" />
         <span className="small muted">{fill(t.mockAnswered, { answered: answeredCount, total: MOCK_TOTAL })}</span>
+        <button type="button" className="btn" aria-pressed={isFlagged} onClick={toggleFlag}>
+          {t.markForReview}
+        </button>
+        <span className="small muted">{fill(t.markedCount, { n: markedIndexes.length })}</span>
+        {nextMarked !== undefined && (
+          <button type="button" className="btn" onClick={() => go(nextMarked)}>
+            {t.nextMarkedQuestion}
+          </button>
+        )}
         <ShortcutsDialog />
       </div>
       <QuestionView
@@ -128,9 +149,17 @@ export function MockTest() {
                 key={qid}
                 className={`${state.answers[qid] !== undefined ? "answered" : ""} ${i === state.current ? "current" : ""}`}
                 onClick={() => go(i)}
-                aria-label={fill(state.answers[qid] !== undefined ? t.questionNAnswered : t.questionN, { n: i + 1 })}
+                aria-label={
+                  fill(state.answers[qid] !== undefined ? t.questionNAnswered : t.questionN, { n: i + 1 }) +
+                  (flagged.includes(qid) ? t.markedSuffix : "")
+                }
               >
                 {i + 1}
+                {flagged.includes(qid) && (
+                  <span className="qgrid-flag" aria-hidden="true">
+                    {" "}⚑
+                  </span>
+                )}
               </button>
             ))}
           </div>
