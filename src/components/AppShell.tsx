@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { fill } from "@/lib/i18n";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
+import { LANDS, useLand } from "@/state/LandContext";
 import { LocaleToggle } from "./LocaleToggle";
 import { MotionToggle } from "./MotionToggle";
 import { ThemeButton } from "./ThemePicker";
@@ -14,9 +15,10 @@ export function daysUntilTest(now = new Date()): number {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const [path] = useLocation();
+  const [path, navigate] = useLocation();
   const { loadError } = useProgress();
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const { land, setLand } = useLand();
   const days = daysUntilTest();
   const nav = [
     { href: "/", label: t.navHome },
@@ -37,6 +39,26 @@ export function AppShell({ children }: { children: ReactNode }) {
             {days === 1 ? t.daysToGoOne : fill(t.daysToGo, { days })}
           </span>
           <div className="theme-tools">
+            <label className="land-picker">
+              <span>{locale === "de" ? "Bundesland" : "State"}</span>
+              <select
+                className="input"
+                value={land}
+                onChange={(e) => {
+                  const next = e.target.value === "Berlin" ? "Berlin" : "Brandenburg";
+                  setLand(next);
+                  if (path === "/practice/brandenburg" || path === "/practice/berlin") {
+                    navigate(next === "Berlin" ? "/practice/berlin" : "/practice/brandenburg");
+                  }
+                }}
+              >
+                {LANDS.map((l) => (
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+            </label>
             <LocaleToggle />
             <ThemeButton />
             <MotionToggle />

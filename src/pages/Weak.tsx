@@ -13,7 +13,7 @@ import {
   type WeakSort,
   type WeakTopicFilter,
 } from "@/lib/weakFilter";
-import { TOPIC_LABEL } from "@/lib/questions";
+import { useLand } from "@/state/LandContext";
 import { TOPICS } from "@/schema";
 import { buildQuestionSearch } from "@/lib/questionUrl";
 import { downloadWeakMarkdown, formatWeakMarkdown } from "@/lib/weakMarkdown";
@@ -23,7 +23,8 @@ import { useProgress } from "@/state/ProgressContext";
 export function WeakList() {
   const { progress } = useProgress();
   const { locale, t } = useLocale();
-  const ids = weakIds(progress);
+  const { filterWeak, topicLabels: TOPIC_LABEL } = useLand();
+  const ids = useMemo(() => filterWeak(weakIds(progress)), [filterWeak, progress]);
   const [downloadStatus, setDownloadStatus] = useState("");
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -200,8 +201,9 @@ export function WeakList() {
 
 export function WeakPractice() {
   const { progress, record } = useProgress();
+  const { filterWeak } = useLand();
   const { t } = useLocale();
-  const [session, setSession] = useState<WeakSession>(() => startWeakSession(weakIds(progress)));
+  const [session, setSession] = useState<WeakSession>(() => startWeakSession(filterWeak(weakIds(progress))));
   const [selected, setSelected] = useState<number | undefined>(undefined);
   const total = session.queue.length + session.cleared.length;
 

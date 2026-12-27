@@ -16,8 +16,15 @@ export const MockStateSchema = z.object({
 export type MockState = z.infer<typeof MockStateSchema>;
 
 /** Invalid or missing data -> null (a mock test is disposable; nothing to back up). */
-export function loadMock(kv: KV): MockState | null {
-  const raw = kv.getItem(MOCK_KEY);
+/** Berlin keeps its own mock test; Brandenburg keeps the original key. */
+export const BERLIN_MOCK_KEY = "einb-trainer.mock.berlin.v1";
+
+export function mockKey(land: "Brandenburg" | "Berlin"): string {
+  return land === "Berlin" ? BERLIN_MOCK_KEY : MOCK_KEY;
+}
+
+export function loadMock(kv: KV, key: string = MOCK_KEY): MockState | null {
+  const raw = kv.getItem(key);
   if (!raw) return null;
   try {
     const r = MockStateSchema.safeParse(JSON.parse(raw));
@@ -27,6 +34,6 @@ export function loadMock(kv: KV): MockState | null {
   }
 }
 
-export function saveMock(kv: KV, s: MockState | null): void {
-  kv.setItem(MOCK_KEY, s ? JSON.stringify(MockStateSchema.parse(s)) : "");
+export function saveMock(kv: KV, s: MockState | null, key: string = MOCK_KEY): void {
+  kv.setItem(key, s ? JSON.stringify(MockStateSchema.parse(s)) : "");
 }

@@ -13,17 +13,20 @@ import {
   scoreMockTest,
 } from "@/lib/mockTest";
 import { formatMockResultText } from "@/lib/mockResultText";
-import { loadMock, saveMock, type MockState } from "@/lib/mockStore";
-import { BY_ID, QUESTIONS } from "@/lib/questions";
+import { loadMock, mockKey, saveMock, type MockState } from "@/lib/mockStore";
+import { useLand } from "@/state/LandContext";
+import { BY_ID } from "@/lib/questions";
 import { browserKV } from "@/lib/storage";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
 
 export function MockTest() {
+  const { land, questions: QUESTIONS } = useLand();
   const kv = useMemo(() => browserKV(), []);
-  const [state, setStateRaw] = useState<MockState | null>(() => loadMock(kv));
+  const key = mockKey(land);
+  const [state, setStateRaw] = useState<MockState | null>(() => loadMock(kv, key));
   const setState = (s: MockState | null) => {
-    saveMock(kv, s);
+    saveMock(kv, s, key);
     setStateRaw(s);
   };
   const { recordMany } = useProgress();

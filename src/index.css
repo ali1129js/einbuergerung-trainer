@@ -650,3 +650,14 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* EINB-29: mock test questions marked for review */
 .qgrid-flag { font-size: 0.75rem; }
+
+/* EINB-07: Land picker */
+.land-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+.land-picker select {
+  width: auto;
+}

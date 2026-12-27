@@ -8,11 +8,12 @@ import { downloadProgressMarkdown, formatProgressMarkdown } from "@/lib/progress
 import { fill } from "@/lib/i18n";
 import { TOPIC_SLUG } from "@/lib/practice";
 import { topicStats } from "@/lib/progress";
-import { QUESTIONS, TOPIC_LABEL } from "@/lib/questions";
+import { useLand } from "@/state/LandContext";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
 
 export function ProgressPage() {
+  const { questions: QUESTIONS, topicLabels: TOPIC_LABEL } = useLand();
   const { progress, replace, reset } = useProgress();
   const { locale, t } = useLocale();
   const fileInputRef = useRef<HTMLInputElement>(null);

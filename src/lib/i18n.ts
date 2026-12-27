@@ -597,7 +597,7 @@ export function applyLocale(locale: Locale, root: HTMLElement = document.documen
 
 export function practiceSetTitle(key: string, t: UIStrings, officialTitle: string): string {
   if (key === "all") return t.practiceSetAll;
-  if (key === "brandenburg") return t.practiceSetBrandenburg;
+  if (key === "brandenburg" || key === "berlin") return t.practiceSetBrandenburg;
   if (key === "images") return t.practiceSetImages;
   return officialTitle;
 }

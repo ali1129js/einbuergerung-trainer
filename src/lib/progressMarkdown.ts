@@ -21,6 +21,7 @@ export function formatProgressMarkdown(
   const readiness = sum.total > 0 ? Math.round((sum.mastered / sum.total) * 100) : 0;
 
   const isDe = locale === "de";
+  const land = questions.find((q) => q.section === "state")?.state ?? "Brandenburg";
   const lines: string[] = [
     isDe ? "# Einbürgerungstrainer — Fortschritt" : "# Einbürgerungstrainer — Progress Summary",
     "",
@@ -35,7 +36,9 @@ export function formatProgressMarkdown(
   ];
 
   for (const s of stats) {
-    const label = isDe ? s.topic : `${s.topic} (${TOPIC_LABEL[s.topic]})`;
+    const topicLabel =
+      s.topic === "Bundesländer" ? "Federal states & " + land : TOPIC_LABEL[s.topic];
+    const label = isDe ? s.topic : `${s.topic} (${topicLabel})`;
     const acc = s.accuracy === null ? "–" : isDe ? `${s.accuracy} %` : `${s.accuracy}%`;
     lines.push(`| ${label} | ${s.mastered}/${s.total} | ${s.seen} | ${s.weak} | ${acc} |`);
   }

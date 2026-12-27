@@ -25,7 +25,12 @@ export function QuestionView({
   label?: string;
 }) {
   const { locale, t } = useLocale();
-  const topicName = locale === "de" ? q.topic : TOPIC_LABEL[q.topic];
+  const topicName =
+    locale === "de"
+      ? q.topic
+      : q.topic === "Bundesländer" && q.state
+        ? "Federal states & " + q.state
+        : TOPIC_LABEL[q.topic];
   const pictureAlt = fill(t.pictureAlt, { id: q.id });
   const [copyStatus, setCopyStatus] = useState("");
   useEffect(() => setCopyStatus(""), [q.id]);
@@ -81,7 +86,7 @@ export function QuestionView({
         {label && <span className="eyebrow">{label}</span>}
         <span className="spacer" />
         <span className="badge">
-          {q.section === "state" ? fill(t.brandenburgBadge, { n: q.officialNumber }) : fill(t.numberBadge, { n: q.officialNumber })}
+          {q.section === "state" ? fill(t.brandenburgBadge.replace("Brandenburg", q.state ?? "Brandenburg"), { n: q.officialNumber }) : fill(t.numberBadge, { n: q.officialNumber })}
         </span>
         <span className="badge badge--blue" lang={locale === "de" ? "de" : undefined}>
           {topicName}

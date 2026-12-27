@@ -3,16 +3,17 @@ import { Kpi } from "@/components/AppShell";
 import { fill } from "@/lib/i18n";
 import { MOCK_TOTAL, PASS_MARK } from "@/lib/mockTest";
 import { isMastered, weakIds } from "@/lib/progress";
-import { QUESTIONS } from "@/lib/questions";
+import { useLand } from "@/state/LandContext";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
 
 export function Home() {
+  const { questions: QUESTIONS, filterWeak } = useLand();
   const { progress } = useProgress();
   const { t } = useLocale();
   const seen = QUESTIONS.filter((q) => progress.entries[q.id]).length;
   const mastered = QUESTIONS.filter((q) => isMastered(progress.entries[q.id])).length;
-  const weak = weakIds(progress).length;
+  const weak = filterWeak(weakIds(progress)).length;
   return (
     <>
       <section className="hero">

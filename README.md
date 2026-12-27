@@ -1,4 +1,4 @@
-# Einbürgerungstest-Trainer (Brandenburg)
+# Einbürgerungstest-Trainer (Brandenburg and Berlin)
 
 Live: [einbuergerung-trainer.vercel.app](https://einbuergerung-trainer.vercel.app)
 
@@ -11,7 +11,8 @@ See [docs/LEARN.md](docs/LEARN.md) for how dual-source verification, content tes
 ## Data
 
 - `data/questions.json`: 300 general questions plus the 10 for Brandenburg. Question and option wording comes from the BAMF Gesamtfragenkatalog PDF (Stand 07.05.2025), with options in PDF order.
-- `public/img/*.png`: pictures for the 13 image questions, cropped from the PDF.
+- `data/berlin.json`: the 10 questions for Berlin (BE1 to BE10), from pages 122 to 126 of the same BAMF PDF. See [Berlin pack](#berlin-pack).
+- `public/img/*.png`: pictures for the 15 image questions, cropped from the PDF.
 - `src/schema.ts`: zod schema. `tests/questions.test.ts`: vitest checks (`npm test`).
 - `CONFLICTS.md`: answer-key disagreements and the checks done by hand.
 
@@ -21,6 +22,17 @@ Each answer has to be confirmed by two sources, and every answer is mapped onto 
 2. **einbuergerungstest-online.de** (`/fragen/1..10/` and `/fragen/bb`). The correct option is marked with ✅. Scraper: `scripts/scrape_eto.js`.
 
 `verified: true` means both sources give the same answer.
+
+## Berlin pack
+
+The State / Bundesland picker in the header switches between Brandenburg (default) and Berlin. Each Land shows the 300 general questions and its own 10 state questions in practice, mock tests, weak questions and progress. Progress is stored by question id, so switching never changes or removes saved progress. The chosen Land is saved in `einb-trainer.land.v1`. Each Land keeps its own mock test; Brandenburg keeps the original key.
+
+Berlin answers were checked on 27.12.2026 against two sources, which agree on all 10:
+
+1. [einbuergerungstest-online.de, Berlin](https://www.einbuergerungstest-online.de/fragen/be)
+2. [Alpha-Zentrum e.V., Berlin](https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/)
+
+The BAMF Online-Testcenter could not be reached on that day, so Alpha-Zentrum was used as the second answer source for Berlin. The two Berlin pictures (BE1 coat of arms, BE8 map) are cropped from the official BAMF PDF, like the Brandenburg pictures, and their numbering was compared with einbuergerungstest-online.de.
 
 ## Rebuild
 ```

@@ -7,7 +7,8 @@ import { fill, practiceSetTitle } from "@/lib/i18n";
 import { isMastered, isWeak } from "@/lib/progress";
 import { PRACTICE_SETS, practiceSet } from "@/lib/practice";
 import { readQuestionParamFromLocation, syncQuestionParam } from "@/lib/questionUrl";
-import { QUESTIONS, TOPIC_LABEL } from "@/lib/questions";
+import { BY_ID, questionsForLand } from "@/lib/questions";
+import { useLand } from "@/state/LandContext";
 import { shuffle } from "@/lib/random";
 import type { Topic } from "@/schema";
 import { TOPICS } from "@/schema";
@@ -15,10 +16,12 @@ import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
 
 export function PracticeIndex() {
+  const { land, questions: QUESTIONS, topicLabels: TOPIC_LABEL } = useLand();
   const { progress, record } = useProgress();
   const { locale, t } = useLocale();
-  const byId = useMemo(() => new Map(QUESTIONS.map((q) => [q.id, q])), []);
-  const allIds = useMemo(() => new Set(QUESTIONS.map((q) => q.id)), []);
+  // Direct links can open a question of either Land.
+  const byId = BY_ID;
+  const allIds = useMemo(() => new Set(BY_ID.keys()), []);
   const [linkedId, setLinkedId] = useState<string | null>(() =>
     readQuestionParamFromLocation(allIds),
   );
@@ -64,7 +67,7 @@ export function PracticeIndex() {
         <p className="muted small">{t.practiceIntro}</p>
       </div>
       <div className="grid">
-        {PRACTICE_SETS.map((s) => {
+        {PRACTICE_SETS.filter((s) => s.key !== (land === "Berlin" ? "brandenburg" : "berlin")).map((s) => {
           const qs = QUESTIONS.filter(s.filter);
           const seen = qs.filter((q) => progress.entries[q.id]).length;
           const mastered = qs.filter((q) => isMastered(progress.entries[q.id])).length;
@@ -100,6 +103,14 @@ export function PracticeIndex() {
 
 export function PracticeSession({ setKey }: { setKey: string }) {
   const set = practiceSet(setKey);
+  const { questions: selectedQuestions } = useLand();
+  // A direct link to a state set always shows that state's questions.
+  const QUESTIONS =
+    setKey === "brandenburg"
+      ? questionsForLand("Brandenburg")
+      : setKey === "berlin"
+        ? questionsForLand("Berlin")
+        : selectedQuestions;
   const { progress, record } = useProgress();
   const { t } = useLocale();
   // Order is fixed when the session starts: unseen first, then weak, then the rest; random within each group.
@@ -119,14 +130,20 @@ export function PracticeSession({ setKey }: { setKey: string }) {
     return idx >= 0 ? idx : 0;
   });
   const [answers, setAnswers] = useState<Record<string, number>>({});
-  const byId = useMemo(() => new Map(QUESTIONS.map((q) => [q.id, q])), []);
+  const byId = BY_ID;
 
   if (!set) return <p className="alert">{t.unknownSet}</p>;
   const id = order[pos];
   const q = id ? byId.get(id) : undefined;
   const done = Object.keys(answers).length;
   const right = Object.entries(answers).filter(([k, v]) => byId.get(k)?.answerIndex === v).length;
-  const title = practiceSetTitle(set.key, t, set.title);
+  const title =
+    set.key === "brandenburg" || set.key === "berlin"
+      ? practiceSetTitle(set.key, t, set.title).replace(
+          /Brandenburg|Berlin/,
+          set.key === "berlin" ? "Berlin" : "Brandenburg",
+        )
+      : practiceSetTitle(set.key, t, set.title);
 
   if (!q) {
     // Only this session's answers count. Skipped questions are not mistakes.

@@ -1,7 +1,7 @@
 {
-  "name": "Einbürgerungstest Trainer (Brandenburg)",
+  "name": "Einbürgerungstest Trainer (Brandenburg and Berlin)",
   "short_name": "Einbürgerung",
-  "description": "Practise all 310 questions of the German Einbürgerungstest for Brandenburg.",
+  "description": "Practise the 310 questions of the German Einbürgerungstest for Brandenburg or Berlin.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
