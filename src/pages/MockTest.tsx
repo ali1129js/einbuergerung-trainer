@@ -183,6 +183,8 @@ function MockResultView({ state, onRestart }: { state: MockState; onRestart: () 
   const [copyStatus, setCopyStatus] = useState("");
   const r = scoreMockTest(state.ids, state.answers, BY_ID);
   const took = (state.finishedAt ?? state.startedAt) - state.startedAt;
+  // EINB-30: marked questions in test order; the open state is not saved.
+  const marked = state.ids.flatMap((qid, i) => (state.flagged?.includes(qid) ? [i] : []));
   async function handleCopyResult(): Promise<void> {
     const text = formatMockResultText({ result: r, ids: state.ids, tookMs: took }, locale);
     try {
@@ -219,6 +221,37 @@ function MockResultView({ state, onRestart }: { state: MockState; onRestart: () 
           {copyStatus}
         </p>
       </section>
+      {marked.length > 0 && (
+        <details className="card marked-review">
+          <summary>{fill(t.markedQuestions, { n: marked.length })}</summary>
+          <div className="stack" style={{ marginTop: 12 }}>
+            {marked.map((i) => {
+              const qid = state.ids[i]!;
+              const question = BY_ID.get(qid)!;
+              const answer = state.answers[qid];
+              const status =
+                answer === undefined
+                  ? t.markedUnanswered
+                  : answer === question.answerIndex
+                    ? t.markedCorrect
+                    : t.markedWrong;
+              return (
+                <div key={qid} className="stack marked-review-item">
+                  <p>
+                    <span className="badge">{status}</span>
+                  </p>
+                  <QuestionView
+                    q={question}
+                    label={fill(t.questionN, { n: i + 1 })}
+                    selected={answer}
+                    reveal
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </details>
+      )}
       <h2>
         {t.reviewMistakes}{" "}
         <span className={`badge ${r.mistakes.length ? "badge--red" : "badge--green"}`}>{r.mistakes.length}</span>

@@ -92,6 +92,10 @@ export interface UIStrings {
   mockCopiedResult: string;
   mockCopyResultFailed: string;
   newMock: string;
+  markedQuestions: string;
+  markedCorrect: string;
+  markedWrong: string;
+  markedUnanswered: string;
   reviewMistakes: string;
   practiceReviewMistakes: string;
   noMistakes: string;
@@ -276,6 +280,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     mockCopiedResult: "Copied",
     mockCopyResultFailed: "Could not copy the result.",
     newMock: "New mock test",
+    markedQuestions: "Marked questions ({n})",
+    markedCorrect: "Correct",
+    markedWrong: "Wrong",
+    markedUnanswered: "Not answered",
     reviewMistakes: "Review of mistakes",
     practiceReviewMistakes: "Review mistakes",
     noMistakes: "No mistakes. Excellent!",
@@ -458,6 +466,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     mockCopiedResult: "Kopiert",
     mockCopyResultFailed: "Ergebnis konnte nicht kopiert werden.",
     newMock: "Neuer Probetest",
+    markedQuestions: "Markierte Fragen ({n})",
+    markedCorrect: "Richtig",
+    markedWrong: "Falsch",
+    markedUnanswered: "Nicht beantwortet",
     reviewMistakes: "Fehlerüberblick",
     practiceReviewMistakes: "Fehler ansehen",
     noMistakes: "Keine Fehler. Sehr gut!",
