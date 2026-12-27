@@ -89,6 +89,7 @@ export interface UIStrings {
   mockCopyResultFailed: string;
   newMock: string;
   reviewMistakes: string;
+  practiceReviewMistakes: string;
   noMistakes: string;
   weakEyebrow: string;
   weakTitle: string;
@@ -268,6 +269,7 @@ export const STRINGS: Record<Locale, UIStrings> = {
     mockCopyResultFailed: "Could not copy the result.",
     newMock: "New mock test",
     reviewMistakes: "Review of mistakes",
+    practiceReviewMistakes: "Review mistakes",
     noMistakes: "No mistakes. Excellent!",
     weakEyebrow: "Weak spots",
     weakTitle: "Questions to repeat",
@@ -445,6 +447,7 @@ export const STRINGS: Record<Locale, UIStrings> = {
     mockCopyResultFailed: "Ergebnis konnte nicht kopiert werden.",
     newMock: "Neuer Probetest",
     reviewMistakes: "Fehlerüberblick",
+    practiceReviewMistakes: "Fehler ansehen",
     noMistakes: "Keine Fehler. Sehr gut!",
     weakEyebrow: "Schwachstellen",
     weakTitle: "Fragen zum Wiederholen",

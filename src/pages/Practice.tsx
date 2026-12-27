@@ -128,16 +128,43 @@ export function PracticeSession({ setKey }: { setKey: string }) {
   const right = Object.entries(answers).filter(([k, v]) => byId.get(k)?.answerIndex === v).length;
   const title = practiceSetTitle(set.key, t, set.title);
 
-  if (!q)
+  if (!q) {
+    // Only this session's answers count. Skipped questions are not mistakes.
+    const mistakes = order.flatMap((questionId, index) => {
+      const question = byId.get(questionId);
+      const chosen = answers[questionId];
+      return question && chosen !== undefined && chosen !== question.answerIndex
+        ? [{ question, chosen, index }]
+        : [];
+    });
     return (
-      <div className="card stack">
-        <h2>{t.setFinished}</h2>
-        <p>{fill(t.setScore, { right, done })}</p>
-        <Link href="/practice" className="btn btn--primary">
-          {t.backToTopics}
-        </Link>
+      <div className="stack">
+        <div className="card stack">
+          <h2>{t.setFinished}</h2>
+          <p>{fill(t.setScore, { right, done })}</p>
+          <Link href="/practice" className="btn btn--primary">
+            {t.backToTopics}
+          </Link>
+        </div>
+        <section className="stack" aria-labelledby="practice-mistakes-heading">
+          <h2 id="practice-mistakes-heading">
+            {t.practiceReviewMistakes}{" "}
+            <span className={`badge ${mistakes.length ? "badge--red" : "badge--green"}`}>{mistakes.length}</span>
+          </h2>
+          {mistakes.length === 0 && <p className="note">{t.noMistakes}</p>}
+          {mistakes.map(({ question, chosen, index }) => (
+            <QuestionView
+              key={question.id}
+              q={question}
+              label={fill(t.questionN, { n: index + 1 })}
+              selected={chosen}
+              reveal
+            />
+          ))}
+        </section>
       </div>
     );
+  }
 
   const selected = answers[q.id];
   return (
