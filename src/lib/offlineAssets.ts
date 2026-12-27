@@ -2,6 +2,8 @@
 export const QUESTION_IMAGE_PATHS = [
   "img/BB1.png",
   "img/BB8.png",
+  "img/BE1.png",
+  "img/BE8.png",
   "img/G130.png",
   "img/G176.png",
   "img/G181.png",

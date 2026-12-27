@@ -1,0 +1,418 @@
+{
+  "meta": {
+    "title": "Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“",
+    "catalogVersion": "Stand: 07.05.2025",
+    "pdfUrl": "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile&v=20",
+    "state": "Berlin",
+    "answerSources": [
+      {
+        "name": "einbuergerungstest-online.de",
+        "url": "https://www.einbuergerungstest-online.de/fragen/be",
+        "fetchedAt": "2026-12-27"
+      },
+      {
+        "name": "Alpha-Zentrum e.V.",
+        "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+        "fetchedAt": "2026-12-27"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "BE1",
+      "officialNumber": 1,
+      "catalogNumber": 301,
+      "section": "state",
+      "state": "Berlin",
+      "topic": "Bundesländer",
+      "question": "Welches Wappen gehört zum Bundesland Berlin?",
+      "options": [
+        "Bild 1",
+        "Bild 2",
+        "Bild 3",
+        "Bild 4"
+      ],
+      "answerIndex": 3,
+      "verified": true,
+      "sources": [
+        {
+          "name": "einbuergerungstest-online.de",
+          "url": "https://www.einbuergerungstest-online.de/fragen/be#frage-321",
+          "ref": "Frage № 321",
+          "answerIndex": 3,
+          "answerText": "4"
+        },
+        {
+          "name": "Alpha-Zentrum e.V.",
+          "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+          "ref": "Lösungen, Aufgabe 1",
+          "answerIndex": 3,
+          "answerText": "4"
+        }
+      ],
+      "pdfPage": 122,
+      "image": "/img/BE1.png",
+      "imageCredit": "BAMF, Gesamtfragenkatalog (Stand 07.05.2025)",
+      "note": "Picture-numbered options; checked by hand that the PDF and einbuergerungstest-online.de show the pictures in the same order.",
+      "explanation": {
+        "why": "Bild 4 shows Berlin's coat of arms: a black bear standing on a white shield under a golden crown.",
+        "trap": "Bild 1 is tempting because Hamburg is also a city-state, but its castle belongs to Hamburg.",
+        "trick": "Berlin bear: Bild 4."
+      }
+    },
+    {
+      "id": "BE2",
+      "officialNumber": 2,
+      "catalogNumber": 302,
+      "section": "state",
+      "state": "Berlin",
+      "topic": "Bundesländer",
+      "question": "Welches ist ein Bezirk von Berlin?",
+      "options": [
+        "Altona",
+        "Prignitz",
+        "Pankow",
+        "Mecklenburgische Seenplatte"
+      ],
+      "answerIndex": 2,
+      "verified": true,
+      "sources": [
+        {
+          "name": "einbuergerungstest-online.de",
+          "url": "https://www.einbuergerungstest-online.de/fragen/be#frage-322",
+          "ref": "Frage № 322",
+          "answerIndex": 2,
+          "answerText": "Pankow"
+        },
+        {
+          "name": "Alpha-Zentrum e.V.",
+          "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+          "ref": "Lösungen, Aufgabe 2",
+          "answerIndex": 2,
+          "answerText": "Pankow"
+        }
+      ],
+      "pdfPage": 122,
+      "explanation": {
+        "why": "Pankow is one of the twelve districts of Berlin.",
+        "trap": "Altona is tempting if you think of another large city, but Altona is a district of Hamburg.",
+        "trick": "Pankow is part of Berlin."
+      }
+    },
+    {
+      "id": "BE3",
+      "officialNumber": 3,
+      "catalogNumber": 303,
+      "section": "state",
+      "state": "Berlin",
+      "topic": "Bundesländer",
+      "question": "Für wie viele Jahre wird das Landesparlament in Berlin gewählt?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answerIndex": 2,
+      "verified": true,
+      "sources": [
+        {
+          "name": "einbuergerungstest-online.de",
+          "url": "https://www.einbuergerungstest-online.de/fragen/be#frage-323",
+          "ref": "Frage № 323",
+          "answerIndex": 2,
+          "answerText": "5"
+        },
+        {
+          "name": "Alpha-Zentrum e.V.",
+          "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+          "ref": "Lösungen, Aufgabe 3",
+          "answerIndex": 2,
+          "answerText": "5"
+        }
+      ],
+      "pdfPage": 123,
+      "explanation": {
+        "why": "The Berlin House of Representatives (Abgeordnetenhaus) is elected for 5 years.",
+        "trap": "4 is tempting because the Bundestag is elected every four years, but Berlin's parliament has a five-year term.",
+        "trick": "Berlin parliament: five years."
+      }
+    },
+    {
+      "id": "BE4",
+      "officialNumber": 4,
+      "catalogNumber": 304,
+      "section": "state",
+      "state": "Berlin",
+      "topic": "Bundesländer",
+      "question": "Ab welchem Alter darf man in Berlin bei Kommunalwahlen (Wahl der Bezirksverordnetenversammlung) wählen?",
+      "options": [
+        "14",
+        "16",
+        "18",
+        "20"
+      ],
+      "answerIndex": 1,
+      "verified": true,
+      "sources": [
+        {
+          "name": "einbuergerungstest-online.de",
+          "url": "https://www.einbuergerungstest-online.de/fragen/be#frage-324",
+          "ref": "Frage № 324",
+          "answerIndex": 1,
+          "answerText": "16"
+        },
+        {
+          "name": "Alpha-Zentrum e.V.",
+          "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+          "ref": "Lösungen, Aufgabe 4",
+          "answerIndex": 1,
+          "answerText": "16"
+        }
+      ],
+      "pdfPage": 123,
+      "explanation": {
+        "why": "The catalogue answer is 16: in Berlin, people can vote in elections to the district assemblies from the age of 16.",
+        "trap": "18 is tempting because it is the voting age for federal elections, but Berlin district elections start at 16.",
+        "trick": "Berlin districts: vote at 16."
+      }
+    },
+    {
+      "id": "BE5",
+      "officialNumber": 5,
+      "catalogNumber": 305,
+      "section": "state",
+      "state": "Berlin",
+      "topic": "Bundesländer",
+      "question": "Welche Farben hat die Landesflagge von Berlin?",
+      "options": [
+        "blau-weiß-rot",
+        "weiß-rot",
+        "grün-weiß-rot",
+        "schwarz-gold"
+      ],
+      "answerIndex": 1,
+      "verified": true,
+      "sources": [
+        {
+          "name": "einbuergerungstest-online.de",
+          "url": "https://www.einbuergerungstest-online.de/fragen/be#frage-325",
+          "ref": "Frage № 325",
+          "answerIndex": 1,
+          "answerText": "weiß-rot"
+        },
+        {
+          "name": "Alpha-Zentrum e.V.",
+          "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+          "ref": "Lösungen, Aufgabe 5",
+          "answerIndex": 1,
+          "answerText": "weiß-rot"
+        }
+      ],
+      "pdfPage": 123,
+      "explanation": {
+        "why": "Berlin's state flag is white and red.",
+        "trap": "blau-weiß-rot is tempting because several states use three colours, but Berlin uses only white and red.",
+        "trick": "Berlin: white over red."
+      }
+    },
+    {
+      "id": "BE6",
+      "officialNumber": 6,
+      "catalogNumber": 306,
+      "section": "state",
+      "state": "Berlin",
+      "topic": "Bundesländer",
+      "question": "Wo können Sie sich in Berlin über politische Themen informieren?",
+      "options": [
+        "beim Ordnungsamt der Gemeinde",
+        "bei den Kirchen",
+        "bei der Verbraucherzentrale",
+        "bei der Landeszentrale für politische Bildung"
+      ],
+      "answerIndex": 3,
+      "verified": true,
+      "sources": [
+        {
+          "name": "einbuergerungstest-online.de",
+          "url": "https://www.einbuergerungstest-online.de/fragen/be#frage-326",
+          "ref": "Frage № 326",
+          "answerIndex": 3,
+          "answerText": "bei der Landeszentrale für politische Bildung"
+        },
+        {
+          "name": "Alpha-Zentrum e.V.",
+          "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+          "ref": "Lösungen, Aufgabe 6",
+          "answerIndex": 3,
+          "answerText": "bei der Landeszentrale für politische Bildung"
+        }
+      ],
+      "pdfPage": 124,
+      "explanation": {
+        "why": "The Landeszentrale für politische Bildung informs people in Berlin about political topics.",
+        "trap": "The Ordnungsamt is a government office, but it mainly handles public order, not political education.",
+        "trick": "Political education centre = political information."
+      }
+    },
+    {
+      "id": "BE7",
+      "officialNumber": 7,
+      "catalogNumber": 307,
+      "section": "state",
+      "state": "Berlin",
+      "topic": "Bundesländer",
+      "question": "Welches Bundesland ist ein Stadtstaat?",
+      "options": [
+        "Berlin",
+        "Saarland",
+        "Brandenburg",
+        "Hessen"
+      ],
+      "answerIndex": 0,
+      "verified": true,
+      "sources": [
+        {
+          "name": "einbuergerungstest-online.de",
+          "url": "https://www.einbuergerungstest-online.de/fragen/be#frage-327",
+          "ref": "Frage № 327",
+          "answerIndex": 0,
+          "answerText": "Berlin"
+        },
+        {
+          "name": "Alpha-Zentrum e.V.",
+          "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+          "ref": "Lösungen, Aufgabe 7",
+          "answerIndex": 0,
+          "answerText": "Berlin"
+        }
+      ],
+      "pdfPage": 124,
+      "explanation": {
+        "why": "Berlin is a city-state: the city is itself one of Germany's federal states.",
+        "trap": "Brandenburg is tempting because it surrounds Berlin, but Brandenburg is a separate territorial state.",
+        "trick": "Three city-states: Berlin, Hamburg, Bremen."
+      }
+    },
+    {
+      "id": "BE8",
+      "officialNumber": 8,
+      "catalogNumber": 308,
+      "section": "state",
+      "state": "Berlin",
+      "topic": "Bundesländer",
+      "question": "Welches Bundesland ist Berlin?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 3,
+      "verified": true,
+      "sources": [
+        {
+          "name": "einbuergerungstest-online.de",
+          "url": "https://www.einbuergerungstest-online.de/fragen/be#frage-328",
+          "ref": "Frage № 328",
+          "answerIndex": 3,
+          "answerText": "4"
+        },
+        {
+          "name": "Alpha-Zentrum e.V.",
+          "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+          "ref": "Lösungen, Aufgabe 8",
+          "answerIndex": 3,
+          "answerText": "4"
+        }
+      ],
+      "pdfPage": 125,
+      "image": "/img/BE8.png",
+      "imageCredit": "BAMF, Gesamtfragenkatalog (Stand 07.05.2025)",
+      "note": "Picture-numbered options; checked by hand that the PDF and einbuergerungstest-online.de show the pictures in the same order.",
+      "explanation": {
+        "why": "On the map, number 4 points to Berlin, the small area in north-eastern Germany surrounded by Brandenburg.",
+        "trap": "Number 3 is tempting because it is also a city-state, but it points to Hamburg on the northern coast.",
+        "trick": "Berlin is the eastern city-state: 4."
+      }
+    },
+    {
+      "id": "BE9",
+      "officialNumber": 9,
+      "catalogNumber": 309,
+      "section": "state",
+      "state": "Berlin",
+      "topic": "Bundesländer",
+      "question": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Berlin?",
+      "options": [
+        "Ministerpräsidentin/Ministerpräsident",
+        "Oberbürgermeisterin/Oberbürgermeister",
+        "Präsidentin/Präsident des Senates",
+        "Regierende Bürgermeisterin/Regierender Bürgermeister"
+      ],
+      "answerIndex": 3,
+      "verified": true,
+      "sources": [
+        {
+          "name": "einbuergerungstest-online.de",
+          "url": "https://www.einbuergerungstest-online.de/fragen/be#frage-329",
+          "ref": "Frage № 329",
+          "answerIndex": 3,
+          "answerText": "Regierender Bürgermeister / Regierende Bürgermeisterin"
+        },
+        {
+          "name": "Alpha-Zentrum e.V.",
+          "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+          "ref": "Lösungen, Aufgabe 9",
+          "answerIndex": 3,
+          "answerText": "Regierender Bürgermeister/ Regierende Bürgermeisterin"
+        }
+      ],
+      "pdfPage": 126,
+      "explanation": {
+        "why": "The head of Berlin's government is called Regierende Bürgermeisterin or Regierender Bürgermeister.",
+        "trap": "Ministerpräsidentin/Ministerpräsident is tempting because most German states use that title, but Berlin does not.",
+        "trick": "Berlin has a Governing Mayor."
+      }
+    },
+    {
+      "id": "BE10",
+      "officialNumber": 10,
+      "catalogNumber": 310,
+      "section": "state",
+      "state": "Berlin",
+      "topic": "Bundesländer",
+      "question": "Welche Senatorin/welchen Senator hat Berlin nicht?",
+      "options": [
+        "Finanzsenatorin/Finanzsenator",
+        "Innensenatorin/Innensenator",
+        "Senatorin/Senator für Außenbeziehungen",
+        "Justizsenatorin/Justizsenator"
+      ],
+      "answerIndex": 2,
+      "verified": true,
+      "sources": [
+        {
+          "name": "einbuergerungstest-online.de",
+          "url": "https://www.einbuergerungstest-online.de/fragen/be#frage-330",
+          "ref": "Frage № 330",
+          "answerIndex": 2,
+          "answerText": "Senator / Senatorin für Außenbeziehungen"
+        },
+        {
+          "name": "Alpha-Zentrum e.V.",
+          "url": "https://www.alpha-zentrum.de/pr%C3%BCfungen/test-leben-in-deutschland/berlin/",
+          "ref": "Lösungen, Aufgabe 10",
+          "answerIndex": 2,
+          "answerText": "Senator / Senatorin für Außenbeziehungen"
+        }
+      ],
+      "pdfPage": 126,
+      "explanation": {
+        "why": "Berlin has no senator for foreign relations, because foreign policy is the responsibility of the federal government.",
+        "trap": "Finanzsenatorin/Finanzsenator is tempting, but Berlin does have a finance senator, as well as senators for the interior and justice.",
+        "trick": "Foreign affairs belong to the federal government."
+      }
+    }
+  ]
+}

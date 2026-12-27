@@ -9,18 +9,21 @@ import viteConfig from "../vite.config";
 const root = fileURLToPath(new URL("..", import.meta.url));
 
 describe("offline asset list", () => {
-  it("names all 13 question pictures that exist on disk and in questions.json", () => {
+  it("names all 15 question pictures that exist on disk and in questions.json", () => {
     const onDisk = readdirSync(join(root, "public/img"))
       .filter((n) => n.endsWith(".png"))
       .sort();
-    expect(onDisk).toHaveLength(13);
+    expect(onDisk).toHaveLength(15);
     expect([...QUESTION_IMAGE_PATHS].map((p) => p.slice("img/".length)).sort()).toEqual(onDisk);
 
     const raw = JSON.parse(readFileSync(join(root, "data/questions.json"), "utf8")) as {
       questions: { image?: string }[];
     };
+    const berlin = JSON.parse(readFileSync(join(root, "data/berlin.json"), "utf8")) as {
+      questions: { image?: string }[];
+    };
     const inData = [
-      ...new Set(raw.questions.map((q) => q.image).filter((p): p is string => Boolean(p))),
+      ...new Set([...raw.questions, ...berlin.questions].map((q) => q.image).filter((p): p is string => Boolean(p))),
     ]
       .map((p) => p.replace(/^\//, ""))
       .sort();

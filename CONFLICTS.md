@@ -21,3 +21,7 @@ The Online-Testcenter and einbuergerungstest-online.de still use the older wordi
 ## Time-sensitive questions
 
 These depend on who is in office or on current figures. Both sources agree as of the fetch date, but check them again before the test: G72 (Bundeskanzler: Friedrich Merz), G73 (größte Fraktionen: CDU/CSU und AfD), G75 (Staatsoberhaupt: Frank-Walter Steinmeier), G213 (84 Millionen Einwohner), G236 (27 EU-Mitgliedstaaten).
+
+## Berlin pack (27.12.2026)
+
+Sources compared: einbuergerungstest-online.de (Berlin) and Alpha-Zentrum e.V. (Berlin). The BAMF Online-Testcenter could not be reached that day. **No conflicts.** All 10 Berlin questions have the same answer in both sources. BE1 and BE8: the pictures in the BAMF PDF and on einbuergerungstest-online.de were checked by hand and are in the same order. BE9 and BE10: einbuergerungstest-online.de uses older gendered wording; the options in the app use the PDF wording.

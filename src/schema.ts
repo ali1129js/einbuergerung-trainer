@@ -28,11 +28,11 @@ export const ExplanationSchema = z.object({
 
 export const QuestionSchema = z
   .object({
-    id: z.string().regex(/^(G([1-9]\d?|[12]\d\d|300)|BB([1-9]|10))$/),
+    id: z.string().regex(/^(G([1-9]\d?|[12]\d\d|300)|BB([1-9]|10)|BE([1-9]|10))$/),
     officialNumber: z.number().int().min(1).max(300),
     catalogNumber: z.number().int().min(1).max(310),
     section: z.enum(['general', 'state']),
-    state: z.literal('Brandenburg').optional(),
+    state: z.enum(['Brandenburg', 'Berlin']).optional(),
     topic: z.enum(TOPICS),
     question: z.string().min(1),
     options: z.array(z.string().min(1)).length(4),
@@ -63,6 +63,16 @@ export const QuestionsFileSchema = z.object({
     answerSources: z.array(z.object({ name: z.string(), url: z.string().url(), fetchedAt: z.string() })),
   }),
   questions: z.array(QuestionSchema),
+});
+
+export const LANDS = ['Brandenburg', 'Berlin'] as const;
+export const LandSchema = z.enum(LANDS);
+export type Land = z.infer<typeof LandSchema>;
+
+/** EINB-07: the Berlin pack is a separate file, so the original catalogue and its ids stay unchanged. */
+export const BerlinFileSchema = z.object({
+  meta: QuestionsFileSchema.shape.meta.extend({ state: z.literal('Berlin') }),
+  questions: z.array(QuestionSchema).length(10),
 });
 
 export type Explanation = z.infer<typeof ExplanationSchema>;
