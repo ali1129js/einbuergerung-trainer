@@ -50,6 +50,10 @@ export interface UIStrings {
   homeProgressEyebrow: string;
   homeProgressTitle: string;
   homeProgressText: string;
+  homeMockRunning: string;
+  homeMockContinue: string;
+  homeMockExpired: string;
+  homeMockShowResult: string;
   practiceEyebrow: string;
   practiceTitle: string;
   practiceIntro: string;
@@ -237,6 +241,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     homeProgressEyebrow: "Overview",
     homeProgressTitle: "Progress",
     homeProgressText: "See how far you are in each topic.",
+    homeMockRunning: "A mock test is running: {answered} of {total} answered, {time} left.",
+    homeMockContinue: "Continue mock test",
+    homeMockExpired: "Time is up for your mock test.",
+    homeMockShowResult: "Show result",
     practiceEyebrow: "Practice",
     practiceTitle: "Choose a topic",
     practiceIntro: "Questions you haven't seen yet come first. You see the right answer straight away.",
@@ -423,6 +431,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     homeProgressEyebrow: "Überblick",
     homeProgressTitle: "Fortschritt",
     homeProgressText: "Sieh, wie weit du in jedem Thema bist.",
+    homeMockRunning: "Ein Probentest läuft: {answered} von {total} beantwortet, noch {time}.",
+    homeMockContinue: "Probentest fortsetzen",
+    homeMockExpired: "Die Zeit für deinen Probentest ist abgelaufen.",
+    homeMockShowResult: "Ergebnis anzeigen",
     practiceEyebrow: "Üben",
     practiceTitle: "Thema wählen",
     practiceIntro: "Ungesehene Fragen kommen zuerst. Die richtige Antwort siehst du sofort.",

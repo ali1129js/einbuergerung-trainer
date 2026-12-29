@@ -1,19 +1,66 @@
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { Kpi } from "@/components/AppShell";
 import { fill } from "@/lib/i18n";
-import { MOCK_TOTAL, PASS_MARK } from "@/lib/mockTest";
+import { formatClock, MOCK_TOTAL, PASS_MARK, remainingMs } from "@/lib/mockTest";
+import { loadMock, mockKey, type MockState } from "@/lib/mockStore";
 import { isMastered, weakIds } from "@/lib/progress";
+import { browserKV } from "@/lib/storage";
 import { useLand } from "@/state/LandContext";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
 
+/** Read the saved mock test. Storage errors and invalid data mean "no notice". */
+function readSavedMock(land: "Brandenburg" | "Berlin"): MockState | null {
+  try {
+    return loadMock(browserKV(), mockKey(land));
+  } catch {
+    return null;
+  }
+}
+
+function RunningMockNotice({ mock }: { mock: MockState }) {
+  const { t } = useLocale();
+  const [now, setNow] = useState(() => Date.now());
+  const left = remainingMs(mock.startedAt, now);
+
+  useEffect(() => {
+    if (left === 0) return;
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [left]);
+
+  const answered = Object.keys(mock.answers).length;
+  const expired = left === 0;
+
+  return (
+    <p className="note home-mock-notice">
+      {expired ? (
+        <>
+          {t.homeMockExpired}{" "}
+          <Link href="/test">{t.homeMockShowResult}</Link>
+        </>
+      ) : (
+        <>
+          {fill(t.homeMockRunning, { answered, total: MOCK_TOTAL, time: formatClock(left) })}{" "}
+          <Link href="/test">{t.homeMockContinue}</Link>
+        </>
+      )}
+    </p>
+  );
+}
+
 export function Home() {
-  const { questions: QUESTIONS, filterWeak } = useLand();
+  const { land, questions: QUESTIONS, filterWeak } = useLand();
   const { progress } = useProgress();
   const { t } = useLocale();
   const seen = QUESTIONS.filter((q) => progress.entries[q.id]).length;
   const mastered = QUESTIONS.filter((q) => isMastered(progress.entries[q.id])).length;
   const weak = filterWeak(weakIds(progress)).length;
+  // Home mounts each time it opens, so this reads the saved test again on every visit.
+  const savedMock = useMemo(() => readSavedMock(land), [land]);
+  const runningMock = savedMock && savedMock.finishedAt === undefined ? savedMock : null;
+
   return (
     <>
       <section className="hero">
@@ -26,6 +73,7 @@ export function Home() {
           <Kpi label={t.kpiWeak} value={weak} accent="red" />
         </div>
       </section>
+      {runningMock && <RunningMockNotice mock={runningMock} />}
       <div className="grid">
         <Link href="/practice" className="card list-card">
           <span className="eyebrow">{t.homePracticeEyebrow}</span>
