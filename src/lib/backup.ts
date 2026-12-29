@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { EntrySchema, ProgressSchema, type Entry, type Progress } from "./progress";
+import { migrateProgress } from "./schedule";
 
 export const BACKUP_APP = "einbuergerung-trainer" as const;
 export const BACKUP_SCHEMA_VERSION = 1 as const;
@@ -71,7 +72,7 @@ export function parseProgressBackup(raw: string): ParseBackupResult {
 
   const envelope = ProgressBackupSchema.safeParse(data);
   if (envelope.success) {
-    const progress = envelope.data.progress;
+    const progress = migrateProgress(envelope.data.progress);
     return {
       ok: true,
       progress,
@@ -85,7 +86,7 @@ export function parseProgressBackup(raw: string): ParseBackupResult {
   if (rawV1.success) {
     return {
       ok: true,
-      progress: rawV1.data,
+      progress: migrateProgress(rawV1.data),
       migrated: true,
       entryCount: Object.keys(rawV1.data.entries).length,
     };
@@ -108,7 +109,7 @@ export function parseProgressBackup(raw: string): ParseBackupResult {
           lastCorrect: item.lastCorrect ?? streak > 0,
         });
       }
-      const migrated = ProgressSchema.parse({ version: 1, entries: migratedEntries });
+      const migrated = migrateProgress(ProgressSchema.parse({ version: 1, entries: migratedEntries }));
       return {
         ok: true,
         progress: migrated,

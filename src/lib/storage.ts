@@ -1,4 +1,5 @@
 import { emptyProgress, ProgressSchema, type Progress } from "./progress";
+import { migrateProgress } from "./schedule";
 
 export const PROGRESS_KEY = "einb-trainer.progress.v1";
 
@@ -15,7 +16,7 @@ export function loadProgress(kv: KV, now = Date.now()): LoadResult {
   let reason: string;
   try {
     const parsed = ProgressSchema.safeParse(JSON.parse(raw));
-    if (parsed.success) return { ok: true, progress: parsed.data };
+    if (parsed.success) return { ok: true, progress: migrateProgress(parsed.data) };
     reason = parsed.error.issues[0]?.message ?? "invalid";
   } catch (e) {
     reason = e instanceof Error ? e.message : "unreadable JSON";

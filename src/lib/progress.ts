@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Question, Topic } from "@/schema";
+import { scheduleAfterAnswer } from "./schedule";
 import { TOPICS } from "@/schema";
 
 /** A question counts as learned after this many correct answers in a row. */
@@ -12,6 +13,11 @@ export const EntrySchema = z.object({
   streak: z.number().int().nonnegative(),
   lastAnswered: z.number().int().nonnegative(),
   lastCorrect: z.boolean(),
+  // EINB-32 review schedule (optional so older saved progress still loads; filled by migration).
+  reviewIntervalDays: z.number().int().positive().optional(),
+  dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  scheduledOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  reviewStep: z.number().int().min(-1).optional(),
 });
 export type Entry = z.infer<typeof EntrySchema>;
 
@@ -33,6 +39,7 @@ export function recordAnswer(p: Progress, id: string, correct: boolean, now: num
     streak: correct ? (prev?.streak ?? 0) + 1 : 0,
     lastAnswered: now,
     lastCorrect: correct,
+    ...scheduleAfterAnswer(prev, correct, now),
   };
   return { ...p, entries: { ...p.entries, [id]: e } };
 }

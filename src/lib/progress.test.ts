@@ -17,7 +17,7 @@ describe("recordAnswer / weak spots", () => {
     const p0 = emptyProgress();
     const p1 = recordAnswer(p0, "G1", true, 1);
     expect(p0.entries).toEqual({});
-    expect(p1.entries.G1).toEqual({ attempts: 1, correct: 1, wrong: 0, streak: 1, lastAnswered: 1, lastCorrect: true });
+    expect(p1.entries.G1).toMatchObject({ attempts: 1, correct: 1, wrong: 0, streak: 1, lastAnswered: 1, lastCorrect: true });
     const p2 = recordAnswer(p1, "G1", false, 2);
     expect(p2.entries.G1).toMatchObject({ attempts: 2, correct: 1, wrong: 1, streak: 0, lastCorrect: false });
   });

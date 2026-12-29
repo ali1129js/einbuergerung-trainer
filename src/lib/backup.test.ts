@@ -52,7 +52,7 @@ describe("progress JSON backup (EINB-10)", () => {
     expect(resV0.ok).toBe(true);
     if (resV0.ok) {
       expect(resV0.migrated).toBe(true);
-      expect(resV0.progress.entries["q-020"]).toEqual({
+      expect(resV0.progress.entries["q-020"]).toMatchObject({
         attempts: 3,
         correct: 1,
         wrong: 2,
