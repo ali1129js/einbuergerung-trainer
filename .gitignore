@@ -4,3 +4,4 @@ raw/
 .vercel/
 .vercel
 .env*
+e2e-screenshots/

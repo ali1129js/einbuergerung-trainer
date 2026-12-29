@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "data:extract": "python3 scripts/extract_pdf.py /workspace/bamf.pdf && python3 scripts/crop_images.py /workspace/bamf.pdf",
-    "data:build": "python3 scripts/match_sources.py && python3 scripts/build_questions.py"
+    "data:build": "python3 scripts/match_sources.py && python3 scripts/build_questions.py",
+    "e2e": "node scripts/e2e.mjs"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
@@ -22,6 +23,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
     "jsdom": "^26.1.0",
+    "playwright-core": "^1.66.1",
     "typescript": "5.9",
     "vite": "^7.3.8",
     "vite-plugin-pwa": "^1.1.0",
