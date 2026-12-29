@@ -460,7 +460,7 @@ th { color: var(--muted); font-weight: 600; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* theme picker and motion toggle */
-.theme-tools { display: flex; align-items: center; gap: 6px; }
+.theme-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; }
 /* EN/DE chrome toggle in the top bar */
 .locale-toggle {
   display: flex;
