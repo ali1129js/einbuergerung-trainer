@@ -5,6 +5,7 @@ import { fill } from "@/lib/i18n";
 import { formatClock, MOCK_TOTAL, PASS_MARK, remainingMs } from "@/lib/mockTest";
 import { loadMock, mockKey, type MockState } from "@/lib/mockStore";
 import { isMastered, weakIds } from "@/lib/progress";
+import { dueQuestionsForLand, formatDueDate, nextDueDateForLand } from "@/lib/schedule";
 import { browserKV } from "@/lib/storage";
 import { useLand } from "@/state/LandContext";
 import { useLocale } from "@/state/LocaleContext";
@@ -53,10 +54,13 @@ function RunningMockNotice({ mock }: { mock: MockState }) {
 export function Home() {
   const { land, questions: QUESTIONS, filterWeak } = useLand();
   const { progress } = useProgress();
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const seen = QUESTIONS.filter((q) => progress.entries[q.id]).length;
   const mastered = QUESTIONS.filter((q) => isMastered(progress.entries[q.id])).length;
   const weak = filterWeak(weakIds(progress)).length;
+  const now = Date.now();
+  const dueCount = useMemo(() => dueQuestionsForLand(QUESTIONS, progress, now).length, [QUESTIONS, progress, now]);
+  const nextDue = useMemo(() => nextDueDateForLand(QUESTIONS, progress, now), [QUESTIONS, progress, now]);
   // Home mounts each time it opens, so this reads the saved test again on every visit.
   const savedMock = useMemo(() => readSavedMock(land), [land]);
   const runningMock = savedMock && savedMock.finishedAt === undefined ? savedMock : null;
@@ -74,6 +78,28 @@ export function Home() {
         </div>
       </section>
       {runningMock && <RunningMockNotice mock={runningMock} />}
+      <section className="card stack" data-testid="due-today-card">
+        <div className="row" style={{ gap: 8 }}>
+          <h2>{t.homeDueTitle}</h2>
+          <span className={`badge${dueCount > 0 ? " badge--blue" : " badge--green"}`} data-testid="due-today-count">
+            {dueCount}
+          </span>
+          <span className="spacer" />
+          <Link href="/review" className={`btn${dueCount > 0 ? " btn--primary" : ""}`}>
+            {t.homeDueStart}
+          </Link>
+        </div>
+        {dueCount > 0 ? (
+          <p className="muted small">
+            {dueCount === 1 ? t.homeDueCountOne : fill(t.homeDueCountMany, { count: dueCount })}
+          </p>
+        ) : (
+          <p className="muted small">
+            {t.homeDueNone}{" "}
+            {nextDue ? fill(t.homeDueNext, { date: formatDueDate(nextDue, locale) }) : t.homeDueNoSchedule}
+          </p>
+        )}
+      </section>
       <div className="grid">
         <Link href="/practice" className="card list-card">
           <span className="eyebrow">{t.homePracticeEyebrow}</span>

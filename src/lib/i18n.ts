@@ -54,6 +54,30 @@ export interface UIStrings {
   homeMockContinue: string;
   homeMockExpired: string;
   homeMockShowResult: string;
+  homeDueTitle: string;
+  homeDueCountOne: string;
+  homeDueCountMany: string;
+  homeDueStart: string;
+  homeDueNone: string;
+  homeDueNext: string;
+  homeDueNoSchedule: string;
+  reviewEyebrow: string;
+  reviewTitle: string;
+  reviewIntro: string;
+  reviewSizeLabel: string;
+  reviewSizeOption: string;
+  reviewIncludeNew: string;
+  reviewStart: string;
+  reviewEmpty: string;
+  reviewDoneTitle: string;
+  reviewDoneScore: string;
+  reviewRemainingOne: string;
+  reviewRemainingMany: string;
+  reviewRemainingNone: string;
+  reviewNextDue: string;
+  reviewAnother: string;
+  reviewBackHome: string;
+  reviewFinish: string;
   practiceEyebrow: string;
   practiceTitle: string;
   practiceIntro: string;
@@ -245,6 +269,30 @@ export const STRINGS: Record<Locale, UIStrings> = {
     homeMockContinue: "Continue mock test",
     homeMockExpired: "Time is up for your mock test.",
     homeMockShowResult: "Show result",
+    homeDueTitle: "Due today",
+    homeDueCountOne: "1 question due for review.",
+    homeDueCountMany: "{count} questions due for review.",
+    homeDueStart: "Start review",
+    homeDueNone: "Nothing is due today.",
+    homeDueNext: "Next review due: {date}.",
+    homeDueNoSchedule: "Answer questions in Practice to start your review schedule.",
+    reviewEyebrow: "Daily review",
+    reviewTitle: "Due today",
+    reviewIntro: "Most overdue questions come first, with previously wrong ones first on the same day.",
+    reviewSizeLabel: "Questions per session",
+    reviewSizeOption: "{n} questions",
+    reviewIncludeNew: "Add unseen questions if fewer than the chosen number are due",
+    reviewStart: "Start review ({count})",
+    reviewEmpty: "No questions are ready for this session.",
+    reviewDoneTitle: "Review complete",
+    reviewDoneScore: "{right} of {done} correct.",
+    reviewRemainingOne: "1 question still due today.",
+    reviewRemainingMany: "{count} questions still due today.",
+    reviewRemainingNone: "All due questions for today are done.",
+    reviewNextDue: "Next review due: {date}.",
+    reviewAnother: "Start another review",
+    reviewBackHome: "Back to home",
+    reviewFinish: "Finish review",
     practiceEyebrow: "Practice",
     practiceTitle: "Choose a topic",
     practiceIntro: "Questions you haven't seen yet come first. You see the right answer straight away.",
@@ -435,6 +483,30 @@ export const STRINGS: Record<Locale, UIStrings> = {
     homeMockContinue: "Probentest fortsetzen",
     homeMockExpired: "Die Zeit für deinen Probentest ist abgelaufen.",
     homeMockShowResult: "Ergebnis anzeigen",
+    homeDueTitle: "Heute fällig",
+    homeDueCountOne: "1 Frage ist zur Wiederholung fällig.",
+    homeDueCountMany: "{count} Fragen sind zur Wiederholung fällig.",
+    homeDueStart: "Wiederholung starten",
+    homeDueNone: "Heute ist nichts fällig.",
+    homeDueNext: "Nächste Wiederholung fällig am {date}.",
+    homeDueNoSchedule: "Beantworte Fragen im Übungsbereich, um deinen Wiederholungsplan zu starten.",
+    reviewEyebrow: "Tägliche Wiederholung",
+    reviewTitle: "Heute fällig",
+    reviewIntro: "Die am längsten überfälligen Fragen kommen zuerst, am selben Tag zuvor falsche Fragen vor anderen.",
+    reviewSizeLabel: "Fragen pro Durchgang",
+    reviewSizeOption: "{n} Fragen",
+    reviewIncludeNew: "Ungesehene Fragen hinzufügen, wenn weniger fällig sind",
+    reviewStart: "Wiederholung starten ({count})",
+    reviewEmpty: "Für diesen Durchgang sind keine Fragen bereit.",
+    reviewDoneTitle: "Wiederholung abgeschlossen",
+    reviewDoneScore: "{right} von {done} richtig.",
+    reviewRemainingOne: "Noch 1 Frage heute fällig.",
+    reviewRemainingMany: "Noch {count} Fragen heute fällig.",
+    reviewRemainingNone: "Alle für heute fälligen Fragen sind erledigt.",
+    reviewNextDue: "Nächste Wiederholung fällig am {date}.",
+    reviewAnother: "Weitere Wiederholung starten",
+    reviewBackHome: "Zur Startseite",
+    reviewFinish: "Wiederholung beenden",
     practiceEyebrow: "Üben",
     practiceTitle: "Thema wählen",
     practiceIntro: "Ungesehene Fragen kommen zuerst. Die richtige Antwort siehst du sofort.",

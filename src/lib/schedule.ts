@@ -118,3 +118,126 @@ export function dueIds(p: Progress, now: number): string[] {
     .sort(([, a], [, b]) => (a.dueDate ?? "").localeCompare(b.dueDate ?? ""))
     .map(([id]) => id);
 }
+
+import type { Question } from "@/schema";
+import type { KV } from "./storage";
+
+export const REVIEW_SIZE_KEY = "einb-trainer.review-size.v1";
+export const REVIEW_INCLUDE_NEW_KEY = "einb-trainer.review-include-new.v1";
+export const REVIEW_SIZES = [5, 10, 20] as const;
+export type ReviewSize = (typeof REVIEW_SIZES)[number];
+export const DEFAULT_REVIEW_SIZE: ReviewSize = 10;
+
+export function loadReviewSize(kv: KV): ReviewSize {
+  try {
+    const raw = kv.getItem(REVIEW_SIZE_KEY);
+    const n = raw ? Number(raw) : NaN;
+    if (n === 5 || n === 10 || n === 20) return n;
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_REVIEW_SIZE;
+}
+
+export function saveReviewSize(kv: KV, size: ReviewSize): void {
+  try {
+    kv.setItem(REVIEW_SIZE_KEY, String(size));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function loadReviewIncludeNew(kv: KV): boolean {
+  try {
+    return kv.getItem(REVIEW_INCLUDE_NEW_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function saveReviewIncludeNew(kv: KV, includeNew: boolean): void {
+  try {
+    kv.setItem(REVIEW_INCLUDE_NEW_KEY, includeNew ? "1" : "0");
+  } catch {
+    // ignore storage errors
+  }
+}
+
+/**
+ * Due questions for the selected Land, ordered most overdue first.
+ * On the same due date, previously wrong questions come before others.
+ */
+export function dueQuestionsForLand(
+  questions: readonly Question[],
+  p: Progress,
+  now: number,
+): Question[] {
+  const due = questions.filter((q) => isDue(p.entries[q.id], now));
+  return due.sort((a, b) => {
+    const ea = p.entries[a.id]!;
+    const eb = p.entries[b.id]!;
+    const dateCmp = (ea.dueDate ?? "").localeCompare(eb.dueDate ?? "");
+    if (dateCmp !== 0) return dateCmp;
+    const aWrong = !ea.lastCorrect || ea.wrong > 0 ? 0 : 1;
+    const bWrong = !eb.lastCorrect || eb.wrong > 0 ? 0 : 1;
+    if (aWrong !== bWrong) return aWrong - bWrong;
+    if (!ea.lastCorrect !== !eb.lastCorrect) return ea.lastCorrect ? 1 : -1;
+    if (ea.wrong !== eb.wrong) return eb.wrong - ea.wrong;
+    return a.id.localeCompare(b.id);
+  });
+}
+
+/**
+ * Builds a short review session of up to `size` questions.
+ * Adds unseen questions only if fewer than `size` are due and `includeNew` is enabled.
+ */
+export function composeReviewSession(
+  questions: readonly Question[],
+  p: Progress,
+  now: number,
+  size: ReviewSize,
+  includeNew: boolean,
+): Question[] {
+  const due = dueQuestionsForLand(questions, p, now);
+  const picked = due.slice(0, size);
+  if (includeNew && picked.length < size) {
+    const needed = size - picked.length;
+    const unseen = questions.filter((q) => !p.entries[q.id]).slice(0, needed);
+    picked.push(...unseen);
+  }
+  return picked;
+}
+
+/**
+ * Earliest future review due date (> today) among questions of the selected Land, or null if none.
+ */
+export function nextDueDateForLand(
+  questions: readonly Question[],
+  p: Progress,
+  now: number,
+): string | null {
+  const today = localDay(now);
+  let earliest: string | null = null;
+  for (const q of questions) {
+    const d = p.entries[q.id]?.dueDate;
+    if (!d || !DAY_RE.test(d)) continue;
+    if (d > today && (earliest === null || d < earliest)) {
+      earliest = d;
+    }
+  }
+  return earliest;
+}
+
+/** Timezone-safe display formatting of a YYYY-MM-DD local calendar day. */
+export function formatDueDate(isoDay: string, locale: "de" | "en"): string {
+  const [y, m, d] = isoDay.split("-").map(Number) as [number, number, number];
+  if (locale === "de") {
+    return `${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${y}`;
+  }
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(y, m - 1, d)));
+}
