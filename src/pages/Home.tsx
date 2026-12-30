@@ -2,12 +2,35 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { Kpi } from "@/components/AppShell";
 import { fill } from "@/lib/i18n";
-import { formatClock, MOCK_TOTAL, PASS_MARK, remainingMs } from "@/lib/mockTest";
+import {
+  formatClock,
+  MOCK_TOTAL,
+  PASS_MARK,
+  remainingMs,
+} from "@/lib/mockTest";
 import { loadMock, mockKey, type MockState } from "@/lib/mockStore";
 import { isMastered, weakIds } from "@/lib/progress";
-import { dueQuestionsForLand, formatDueDate, nextDueDateForLand } from "@/lib/schedule";
+import {
+  dueQuestionsForLand,
+  formatDueDate,
+  nextDueDateForLand,
+} from "@/lib/schedule";
 import { browserKV } from "@/lib/storage";
-import { buildStudySchedule, loadStudyPlan } from "@/lib/studyPlan";
+import {
+  buildStudySchedule,
+  DAY_TYPES,
+  getDayType,
+  loadStudyPlan,
+  markPlanOpened,
+  missedDaysNotice,
+  isPausedOn,
+  saveStudyPlan,
+  setDayOverride,
+  type DayType,
+  type StudyPlan,
+} from "@/lib/studyPlan";
+import { localDay } from "@/lib/schedule";
+import { dayTypeLabel } from "./StudyPlan";
 import { useLand } from "@/state/LandContext";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
@@ -39,12 +62,15 @@ function RunningMockNotice({ mock }: { mock: MockState }) {
     <p className="note home-mock-notice">
       {expired ? (
         <>
-          {t.homeMockExpired}{" "}
-          <Link href="/test">{t.homeMockShowResult}</Link>
+          {t.homeMockExpired} <Link href="/test">{t.homeMockShowResult}</Link>
         </>
       ) : (
         <>
-          {fill(t.homeMockRunning, { answered, total: MOCK_TOTAL, time: formatClock(left) })}{" "}
+          {fill(t.homeMockRunning, {
+            answered,
+            total: MOCK_TOTAL,
+            time: formatClock(left),
+          })}{" "}
           <Link href="/test">{t.homeMockContinue}</Link>
         </>
       )}
@@ -57,19 +83,57 @@ export function Home() {
   const { progress } = useProgress();
   const { locale, t } = useLocale();
   const seen = QUESTIONS.filter((q) => progress.entries[q.id]).length;
-  const mastered = QUESTIONS.filter((q) => isMastered(progress.entries[q.id])).length;
+  const mastered = QUESTIONS.filter((q) =>
+    isMastered(progress.entries[q.id]),
+  ).length;
   const weak = filterWeak(weakIds(progress)).length;
   const now = Date.now();
-  const dueCount = useMemo(() => dueQuestionsForLand(QUESTIONS, progress, now).length, [QUESTIONS, progress, now]);
-  const studyPlan = useMemo(() => loadStudyPlan(browserKV(), now), [now]);
-  const todayPlan = useMemo(
-    () => (studyPlan ? buildStudySchedule(studyPlan, QUESTIONS, progress, now).todayPlan : null),
+  const dueCount = useMemo(
+    () => dueQuestionsForLand(QUESTIONS, progress, now).length,
+    [QUESTIONS, progress, now],
+  );
+  const kv = useMemo(() => browserKV(), []);
+  const today = localDay(now);
+  const [studyPlan, setStudyPlan] = useState<StudyPlan | null>(() =>
+    loadStudyPlan(kv, now),
+  );
+  const [missed] = useState(() => {
+    const saved = loadStudyPlan(kv, now);
+    return saved ? missedDaysNotice(saved, today) : null;
+  });
+  useEffect(() => {
+    if (studyPlan && studyPlan.lastOpenedDay !== today) {
+      const opened = markPlanOpened(studyPlan, today);
+      saveStudyPlan(kv, opened);
+      setStudyPlan(opened);
+    }
+    // Only record the visit once per mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const schedule = useMemo(
+    () =>
+      studyPlan
+        ? buildStudySchedule(studyPlan, QUESTIONS, progress, now)
+        : null,
     [studyPlan, QUESTIONS, progress, now],
   );
-  const nextDue = useMemo(() => nextDueDateForLand(QUESTIONS, progress, now), [QUESTIONS, progress, now]);
+  const todayPlan = schedule?.todayPlan ?? null;
+  const paused = studyPlan !== null && isPausedOn(studyPlan, today);
+
+  function changeToday(type: DayType): void {
+    if (!studyPlan) return;
+    const next = markPlanOpened(setDayOverride(studyPlan, today, type), today);
+    saveStudyPlan(kv, next);
+    setStudyPlan(next);
+  }
+  const nextDue = useMemo(
+    () => nextDueDateForLand(QUESTIONS, progress, now),
+    [QUESTIONS, progress, now],
+  );
   // Home mounts each time it opens, so this reads the saved test again on every visit.
   const savedMock = useMemo(() => readSavedMock(land), [land]);
-  const runningMock = savedMock && savedMock.finishedAt === undefined ? savedMock : null;
+  const runningMock =
+    savedMock && savedMock.finishedAt === undefined ? savedMock : null;
 
   return (
     <>
@@ -97,7 +161,10 @@ export function Home() {
                   data-testid="home-plan-start"
                   onClick={() => {
                     try {
-                      window.sessionStorage.setItem("einb-trainer.planned-session-count", String(todayPlan.totalQuestions));
+                      window.sessionStorage.setItem(
+                        "einb-trainer.planned-session-count",
+                        String(todayPlan.totalQuestions),
+                      );
                     } catch {
                       // ignore storage errors
                     }
@@ -116,6 +183,37 @@ export function Home() {
             </Link>
           )}
         </div>
+        {missed && (
+          <p className="note" role="status" data-testid="home-plan-missed">
+            {missed.missedPlannedDays === 1
+              ? t.planMissedNoticeOne
+              : fill(t.planMissedNotice, { count: missed.missedPlannedDays })}
+          </p>
+        )}
+        {paused && studyPlan?.pausedUntil ? (
+          <p className="note" role="status" data-testid="home-plan-paused">
+            {fill(t.planPausedUntil, {
+              date: formatDueDate(studyPlan.pausedUntil, locale),
+            })}
+          </p>
+        ) : null}
+        {studyPlan ? (
+          <label className="row" style={{ gap: 8 }}>
+            <span className="small">{t.planTodayTypeLabel}</span>
+            <select
+              className="input"
+              value={getDayType(studyPlan, today)}
+              data-testid="home-plan-today-type"
+              onChange={(e) => changeToday(e.target.value as DayType)}
+            >
+              {DAY_TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {dayTypeLabel(type, t)}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         {todayPlan ? (
           <p className="muted small" data-testid="home-plan-summary">
             {todayPlan.minutes > 0 && todayPlan.totalQuestions > 0
@@ -134,22 +232,32 @@ export function Home() {
       <section className="card stack" data-testid="due-today-card">
         <div className="row" style={{ gap: 8 }}>
           <h2>{t.homeDueTitle}</h2>
-          <span className={`badge${dueCount > 0 ? " badge--blue" : " badge--green"}`} data-testid="due-today-count">
+          <span
+            className={`badge${dueCount > 0 ? " badge--blue" : " badge--green"}`}
+            data-testid="due-today-count"
+          >
             {dueCount}
           </span>
           <span className="spacer" />
-          <Link href="/review" className={`btn${dueCount > 0 ? " btn--primary" : ""}`}>
+          <Link
+            href="/review"
+            className={`btn${dueCount > 0 ? " btn--primary" : ""}`}
+          >
             {t.homeDueStart}
           </Link>
         </div>
         {dueCount > 0 ? (
           <p className="muted small">
-            {dueCount === 1 ? t.homeDueCountOne : fill(t.homeDueCountMany, { count: dueCount })}
+            {dueCount === 1
+              ? t.homeDueCountOne
+              : fill(t.homeDueCountMany, { count: dueCount })}
           </p>
         ) : (
           <p className="muted small">
             {t.homeDueNone}{" "}
-            {nextDue ? fill(t.homeDueNext, { date: formatDueDate(nextDue, locale) }) : t.homeDueNoSchedule}
+            {nextDue
+              ? fill(t.homeDueNext, { date: formatDueDate(nextDue, locale) })
+              : t.homeDueNoSchedule}
           </p>
         )}
       </section>
@@ -167,7 +275,8 @@ export function Home() {
         <Link href="/weak" className="card list-card">
           <span className="eyebrow">{t.homeWeakEyebrow}</span>
           <h2>
-            {t.homeWeakTitle} {weak > 0 && <span className="badge badge--red">{weak}</span>}
+            {t.homeWeakTitle}{" "}
+            {weak > 0 && <span className="badge badge--red">{weak}</span>}
           </h2>
           <p className="muted small">{t.homeWeakText}</p>
         </Link>

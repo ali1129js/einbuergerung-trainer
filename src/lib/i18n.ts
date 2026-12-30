@@ -114,6 +114,20 @@ export interface UIStrings {
   planDayFree: string;
   planDayNone: string;
   planSavedNote: string;
+  planMissedNotice: string;
+  planMissedNoticeOne: string;
+  planTodayTypeLabel: string;
+  planPausedUntil: string;
+  planPauseLabel: string;
+  planPauseButton: string;
+  planResumeButton: string;
+  planPauseInvalid: string;
+  planDeleteButton: string;
+  planDeleteConfirm: string;
+  planDeleteYes: string;
+  planDeleteCancel: string;
+  planDeleted: string;
+  planNoFailureNote: string;
   reviewEmpty: string;
   reviewDoneTitle: string;
   reviewDoneScore: string;
@@ -289,8 +303,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     animatedBackground: "Animated background",
     animatedBackgroundReduced: "Animated background (reduced motion is on)",
     loadError: "Saved progress could not be read.",
-    loadErrorKept: "It was kept unchanged under {key}. Starting with empty progress.",
-    footer: "Questions: BAMF Gesamtfragenkatalog. Explanations are study help, not official.",
+    loadErrorKept:
+      "It was kept unchanged under {key}. Starting with empty progress.",
+    footer:
+      "Questions: BAMF Gesamtfragenkatalog. Explanations are study help, not official.",
     pageNotFound: "Page not found.",
     homeEyebrow: "Test on 8 Dec 2026 · Brandenburg",
     homeTitle: "Pass the Einbürgerungstest",
@@ -307,11 +323,13 @@ export const STRINGS: Record<Locale, UIStrings> = {
     homeExamText: "33 questions, 60 minutes, pass mark 17.",
     homeWeakEyebrow: "Repeat",
     homeWeakTitle: "Weak spots",
-    homeWeakText: "Questions you got wrong, until you get them right twice in a row.",
+    homeWeakText:
+      "Questions you got wrong, until you get them right twice in a row.",
     homeProgressEyebrow: "Overview",
     homeProgressTitle: "Progress",
     homeProgressText: "See how far you are in each topic.",
-    homeMockRunning: "A mock test is running: {answered} of {total} answered, {time} left.",
+    homeMockRunning:
+      "A mock test is running: {answered} of {total} answered, {time} left.",
     homeMockContinue: "Continue mock test",
     homeMockExpired: "Time is up for your mock test.",
     homeMockShowResult: "Show result",
@@ -321,34 +339,42 @@ export const STRINGS: Record<Locale, UIStrings> = {
     homeDueStart: "Start review",
     homeDueNone: "Nothing is due today.",
     homeDueNext: "Next review due: {date}.",
-    homeDueNoSchedule: "Answer questions in Practice to start your review schedule.",
+    homeDueNoSchedule:
+      "Answer questions in Practice to start your review schedule.",
     reviewEyebrow: "Daily review",
     reviewTitle: "Due today",
-    reviewIntro: "Most overdue questions come first, with previously wrong ones first on the same day.",
+    reviewIntro:
+      "Most overdue questions come first, with previously wrong ones first on the same day.",
     reviewSizeLabel: "Questions per session",
     reviewSizeOption: "{n} questions",
-    reviewIncludeNew: "Add unseen questions if fewer than the chosen number are due",
+    reviewIncludeNew:
+      "Add unseen questions if fewer than the chosen number are due",
     reviewStart: "Start review ({count})",
     navPlan: "Study plan",
     homePlanTitle: "Today's study plan",
-    homePlanMinutesQuestions: "{minutes} min planned · {questions} questions ({reviews} review, {newCount} new)",
+    homePlanMinutesQuestions:
+      "{minutes} min planned · {questions} questions ({reviews} review, {newCount} new)",
     homePlanNoStudyToday: "No study planned for today.",
     homePlanStart: "Start today's session",
     homePlanEdit: "Edit plan",
     homePlanSetup: "Set up study plan",
-    homePlanSetupHint: "Plan around early, late and night shifts with an optional exam date.",
+    homePlanSetupHint:
+      "Plan around early, late and night shifts with an optional exam date.",
     planEyebrow: "Shift-friendly plan",
     planTitle: "Study plan",
-    planIntro: "Mark each of the next 28 days by shift type. Your plan stays in this browser and is included in backups.",
+    planIntro:
+      "Mark each of the next 28 days by shift type. Your plan stays in this browser and is included in backups.",
     planExamDateLabel: "Exam date (optional)",
-    planExamDateHint: "Leave empty to plan the next 14 days. The last study day before the exam is kept for review.",
+    planExamDateHint:
+      "Leave empty to plan the next 14 days. The last study day before the exam is kept for review.",
     planExamDateClear: "Clear date",
     planExamDateInvalid: "Please enter a valid calendar date (YYYY-MM-DD).",
     planExamDatePast: "The exam date must be after today.",
     planMinutesHeading: "Minutes per day type",
     planMinutesUnit: "min",
     planPatternHeading: "Repeating shift pattern",
-    planPatternHint: "Build your shift cycle and fill the next 28 days. You can still override individual days below.",
+    planPatternHint:
+      "Build your shift cycle and fill the next 28 days. You can still override individual days below.",
     planPatternAddDay: "Add day to pattern",
     planPatternRemoveDay: "Remove last day",
     planPatternApply: "Fill 28 days from pattern",
@@ -359,8 +385,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     planHorizonExam: "Planning until {date} (last study day kept for review).",
     planHorizonDefault: "No exam date set. Planning the next {days} days.",
     planInsufficientTitle: "Not enough study time for all unseen questions",
-    planInsufficientBody: "{remaining} unseen questions would remain uncovered. Adding about {extra} min per study day would cover them, or you can keep this lighter pace.",
-    planAllCovered: "All {total} unseen questions fit within your planned study days.",
+    planInsufficientBody:
+      "{remaining} unseen questions would remain uncovered. Adding about {extra} min per study day would cover them, or you can keep this lighter pace.",
+    planAllCovered:
+      "All {total} unseen questions fit within your planned study days.",
     planColDate: "Date",
     planColShift: "Day type",
     planColMinutes: "Minutes",
@@ -375,6 +403,24 @@ export const STRINGS: Record<Locale, UIStrings> = {
     planDayFree: "Free day",
     planDayNone: "No study",
     planSavedNote: "Saved in this browser only.",
+    planMissedNotice:
+      "Welcome back. {count} planned study days passed since your last visit. Your unfinished new questions are spread over the remaining days, and due reviews keep priority. Missed days are not counted as failures.",
+    planMissedNoticeOne:
+      "Welcome back. 1 planned study day passed since your last visit. Your unfinished new questions are spread over the remaining days, and due reviews keep priority. Missed days are not counted as failures.",
+    planTodayTypeLabel: "Today is",
+    planPausedUntil: "Your plan is paused until {date}.",
+    planPauseLabel: "Pause the plan until",
+    planPauseButton: "Pause plan",
+    planResumeButton: "Resume plan now",
+    planPauseInvalid: "Choose a date after today.",
+    planDeleteButton: "Delete study plan",
+    planDeleteConfirm:
+      "Delete the study plan? Your question progress stays saved.",
+    planDeleteYes: "Yes, delete plan",
+    planDeleteCancel: "Cancel",
+    planDeleted: "The study plan was deleted. Your question progress is kept.",
+    planNoFailureNote:
+      "Past days are never marked as failures, and there is no streak to lose.",
     reviewEmpty: "No questions are ready for this session.",
     reviewDoneTitle: "Review complete",
     reviewDoneScore: "{right} of {done} correct.",
@@ -387,7 +433,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     reviewFinish: "Finish review",
     practiceEyebrow: "Practice",
     practiceTitle: "Choose a topic",
-    practiceIntro: "Questions you haven't seen yet come first. You see the right answer straight away.",
+    practiceIntro:
+      "Questions you haven't seen yet come first. You see the right answer straight away.",
     practiceSetAll: "All 310 questions",
     practiceSetBrandenburg: "Brandenburg (10 state questions)",
     practiceSetImages: "Picture questions",
@@ -437,8 +484,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
     noMistakes: "No mistakes. Excellent!",
     weakEyebrow: "Weak spots",
     weakTitle: "Questions to repeat",
-    weakIntro: "A question stays here until you answer it right {streak} times in a row.",
-    weakEmpty: "No weak spots right now. Practise or take a mock test, and anything you get wrong shows up here.",
+    weakIntro:
+      "A question stays here until you answer it right {streak} times in a row.",
+    weakEmpty:
+      "No weak spots right now. Practise or take a mock test, and anything you get wrong shows up here.",
     practiseWeak: "Practise weak spots ({count})",
     colQuestion: "Question",
     colWrong: "Wrong",
@@ -461,7 +510,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     progressAccuracy: "{seen} seen · {weak} weak · accuracy {accuracy}",
     appearance: "Appearance",
     backupTitle: "Backup & restore",
-    backupIntro: "Export your progress and weak questions as JSON, or restore from a saved file.",
+    backupIntro:
+      "Export your progress and weak questions as JSON, or restore from a saved file.",
     backupExport: "Export JSON backup",
     backupExportCsv: "Export progress CSV",
     progressPrint: "Print",
@@ -474,10 +524,12 @@ export const STRINGS: Record<Locale, UIStrings> = {
     progressPractiseTopicAria: "Practise this topic: {topic}",
     backupCsvExported: "Progress CSV downloaded.",
     backupImport: "Import JSON backup",
-    backupConfirm: "Replace your current progress with {count} saved question(s) from this backup?",
+    backupConfirm:
+      "Replace your current progress with {count} saved question(s) from this backup?",
     backupImported: "Backup restored ({count} saved questions).",
     backupExported: "Backup file downloaded.",
-    backupInvalid: "Could not import backup: {reason}. Your saved progress was not changed.",
+    backupInvalid:
+      "Could not import backup: {reason}. Your saved progress was not changed.",
     resetProgress: "Reset progress",
     resetConfirm: "Delete all saved progress on this device?",
     pictureAlt: "Picture for question {id}",
@@ -547,10 +599,13 @@ export const STRINGS: Record<Locale, UIStrings> = {
     themeFollowingDevice: "Design (folgt dem Gerät)",
     changeTheme: "Design ändern",
     animatedBackground: "Animierter Hintergrund",
-    animatedBackgroundReduced: "Animierter Hintergrund (reduzierte Bewegung ist an)",
+    animatedBackgroundReduced:
+      "Animierter Hintergrund (reduzierte Bewegung ist an)",
     loadError: "Der gespeicherte Fortschritt konnte nicht gelesen werden.",
-    loadErrorKept: "Er wurde unverändert unter {key} aufbewahrt. Es geht mit leerem Fortschritt weiter.",
-    footer: "Fragen: BAMF-Gesamtfragenkatalog. Erklärungen sind Lernhilfe, nicht amtlich.",
+    loadErrorKept:
+      "Er wurde unverändert unter {key} aufbewahrt. Es geht mit leerem Fortschritt weiter.",
+    footer:
+      "Fragen: BAMF-Gesamtfragenkatalog. Erklärungen sind Lernhilfe, nicht amtlich.",
     pageNotFound: "Seite nicht gefunden.",
     homeEyebrow: "Prüfung am 8. Dez. 2026 · Brandenburg",
     homeTitle: "Bestehe den Einbürgerungstest",
@@ -567,11 +622,13 @@ export const STRINGS: Record<Locale, UIStrings> = {
     homeExamText: "33 Fragen, 60 Minuten, Bestehensgrenze 17.",
     homeWeakEyebrow: "Wiederholen",
     homeWeakTitle: "Schwachstellen",
-    homeWeakText: "Fragen, die du falsch hattest, bis du sie zweimal hintereinander richtig beantwortest.",
+    homeWeakText:
+      "Fragen, die du falsch hattest, bis du sie zweimal hintereinander richtig beantwortest.",
     homeProgressEyebrow: "Überblick",
     homeProgressTitle: "Fortschritt",
     homeProgressText: "Sieh, wie weit du in jedem Thema bist.",
-    homeMockRunning: "Ein Probentest läuft: {answered} von {total} beantwortet, noch {time}.",
+    homeMockRunning:
+      "Ein Probentest läuft: {answered} von {total} beantwortet, noch {time}.",
     homeMockContinue: "Probentest fortsetzen",
     homeMockExpired: "Die Zeit für deinen Probentest ist abgelaufen.",
     homeMockShowResult: "Ergebnis anzeigen",
@@ -581,34 +638,42 @@ export const STRINGS: Record<Locale, UIStrings> = {
     homeDueStart: "Wiederholung starten",
     homeDueNone: "Heute ist nichts fällig.",
     homeDueNext: "Nächste Wiederholung fällig am {date}.",
-    homeDueNoSchedule: "Beantworte Fragen im Übungsbereich, um deinen Wiederholungsplan zu starten.",
+    homeDueNoSchedule:
+      "Beantworte Fragen im Übungsbereich, um deinen Wiederholungsplan zu starten.",
     reviewEyebrow: "Tägliche Wiederholung",
     reviewTitle: "Heute fällig",
-    reviewIntro: "Die am längsten überfälligen Fragen kommen zuerst, am selben Tag zuvor falsche Fragen vor anderen.",
+    reviewIntro:
+      "Die am längsten überfälligen Fragen kommen zuerst, am selben Tag zuvor falsche Fragen vor anderen.",
     reviewSizeLabel: "Fragen pro Durchgang",
     reviewSizeOption: "{n} Fragen",
     reviewIncludeNew: "Ungesehene Fragen hinzufügen, wenn weniger fällig sind",
     reviewStart: "Wiederholung starten ({count})",
     navPlan: "Lernplan",
     homePlanTitle: "Heutiger Lernplan",
-    homePlanMinutesQuestions: "{minutes} Min. geplant · {questions} Fragen ({reviews} Wiederholung, {newCount} neu)",
+    homePlanMinutesQuestions:
+      "{minutes} Min. geplant · {questions} Fragen ({reviews} Wiederholung, {newCount} neu)",
     homePlanNoStudyToday: "Für heute ist kein Lernen eingeplant.",
     homePlanStart: "Heutige Einheit starten",
     homePlanEdit: "Plan bearbeiten",
     homePlanSetup: "Lernplan erstellen",
-    homePlanSetupHint: "Plane rund um Früh-, Spät- und Nachtschichten mit optionalem Prüfungstermin.",
+    homePlanSetupHint:
+      "Plane rund um Früh-, Spät- und Nachtschichten mit optionalem Prüfungstermin.",
     planEyebrow: "Schichtfreundlicher Plan",
     planTitle: "Lernplan",
-    planIntro: "Markiere jeden der nächsten 28 Tage nach Schichtart. Dein Plan bleibt nur in diesem Browser und wird in Sicherungen gespeichert.",
+    planIntro:
+      "Markiere jeden der nächsten 28 Tage nach Schichtart. Dein Plan bleibt nur in diesem Browser und wird in Sicherungen gespeichert.",
     planExamDateLabel: "Prüfungstermin (optional)",
-    planExamDateHint: "Leer lassen für die nächsten 14 Tage. Der letzte Lerntag vor der Prüfung bleibt für Wiederholungen reserviert.",
+    planExamDateHint:
+      "Leer lassen für die nächsten 14 Tage. Der letzte Lerntag vor der Prüfung bleibt für Wiederholungen reserviert.",
     planExamDateClear: "Datum löschen",
-    planExamDateInvalid: "Bitte gib ein gültiges Kalenderdatum ein (JJJJ-MM-TT).",
+    planExamDateInvalid:
+      "Bitte gib ein gültiges Kalenderdatum ein (JJJJ-MM-TT).",
     planExamDatePast: "Der Prüfungstermin muss nach heute liegen.",
     planMinutesHeading: "Minuten pro Tagestyp",
     planMinutesUnit: "Min.",
     planPatternHeading: "Wiederkehrendes Schichtmuster",
-    planPatternHint: "Stelle deinen Schichtrhythmus zusammen und fülle damit die nächsten 28 Tage. Einzelne Tage lassen sich unten überschreiben.",
+    planPatternHint:
+      "Stelle deinen Schichtrhythmus zusammen und fülle damit die nächsten 28 Tage. Einzelne Tage lassen sich unten überschreiben.",
     planPatternAddDay: "Tag zum Muster hinzufügen",
     planPatternRemoveDay: "Letzten Tag entfernen",
     planPatternApply: "28 Tage mit Muster füllen",
@@ -616,11 +681,16 @@ export const STRINGS: Record<Locale, UIStrings> = {
     planDaysHeading: "Nächste 28 Tage (einzelne Tage anpassen)",
     planDaysHint: "Änderungen wirken sich sofort auf deinen Plan aus.",
     planScheduleHeading: "Geplante Lerneinheiten",
-    planHorizonExam: "Planung bis {date} (letzter Lerntag bleibt für Wiederholungen).",
-    planHorizonDefault: "Kein Prüfungstermin gesetzt. Planung für die nächsten {days} Tage.",
-    planInsufficientTitle: "Die eingeplante Zeit reicht nicht für alle ungesehenen Fragen",
-    planInsufficientBody: "{remaining} ungesehene Fragen würden offen bleiben. Etwa {extra} Min. zusätzlich pro Lerntag würden reichen, oder du bleibst bei diesem Tempo.",
-    planAllCovered: "Alle {total} ungesehenen Fragen passen in deine geplanten Lerntage.",
+    planHorizonExam:
+      "Planung bis {date} (letzter Lerntag bleibt für Wiederholungen).",
+    planHorizonDefault:
+      "Kein Prüfungstermin gesetzt. Planung für die nächsten {days} Tage.",
+    planInsufficientTitle:
+      "Die eingeplante Zeit reicht nicht für alle ungesehenen Fragen",
+    planInsufficientBody:
+      "{remaining} ungesehene Fragen würden offen bleiben. Etwa {extra} Min. zusätzlich pro Lerntag würden reichen, oder du bleibst bei diesem Tempo.",
+    planAllCovered:
+      "Alle {total} ungesehenen Fragen passen in deine geplanten Lerntage.",
     planColDate: "Datum",
     planColShift: "Tagestyp",
     planColMinutes: "Minuten",
@@ -635,6 +705,25 @@ export const STRINGS: Record<Locale, UIStrings> = {
     planDayFree: "Freier Tag",
     planDayNone: "Kein Lernen",
     planSavedNote: "Wird nur in diesem Browser gespeichert.",
+    planMissedNotice:
+      "Willkommen zurück. Seit Ihrem letzten Besuch sind {count} geplante Lerntage vergangen. Ihre noch offenen neuen Fragen werden auf die verbleibenden Tage verteilt, fällige Wiederholungen haben Vorrang. Verpasste Tage zählen nicht als Fehler.",
+    planMissedNoticeOne:
+      "Willkommen zurück. Seit Ihrem letzten Besuch ist 1 geplanter Lerntag vergangen. Ihre noch offenen neuen Fragen werden auf die verbleibenden Tage verteilt, fällige Wiederholungen haben Vorrang. Verpasste Tage zählen nicht als Fehler.",
+    planTodayTypeLabel: "Heute ist",
+    planPausedUntil: "Ihr Plan ist bis {date} pausiert.",
+    planPauseLabel: "Plan pausieren bis",
+    planPauseButton: "Plan pausieren",
+    planResumeButton: "Plan jetzt fortsetzen",
+    planPauseInvalid: "Bitte ein Datum nach heute wählen.",
+    planDeleteButton: "Lernplan löschen",
+    planDeleteConfirm:
+      "Lernplan löschen? Ihr Fragenfortschritt bleibt gespeichert.",
+    planDeleteYes: "Ja, Plan löschen",
+    planDeleteCancel: "Abbrechen",
+    planDeleted:
+      "Der Lernplan wurde gelöscht. Ihr Fragenfortschritt bleibt erhalten.",
+    planNoFailureNote:
+      "Vergangene Tage werden nie als Fehler markiert, und es gibt keine Serie, die verloren gehen kann.",
     reviewEmpty: "Für diesen Durchgang sind keine Fragen bereit.",
     reviewDoneTitle: "Wiederholung abgeschlossen",
     reviewDoneScore: "{right} von {done} richtig.",
@@ -647,7 +736,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     reviewFinish: "Wiederholung beenden",
     practiceEyebrow: "Üben",
     practiceTitle: "Thema wählen",
-    practiceIntro: "Ungesehene Fragen kommen zuerst. Die richtige Antwort siehst du sofort.",
+    practiceIntro:
+      "Ungesehene Fragen kommen zuerst. Die richtige Antwort siehst du sofort.",
     practiceSetAll: "Alle 310 Fragen",
     practiceSetBrandenburg: "Brandenburg (10 Landesfragen)",
     practiceSetImages: "Bildfragen",
@@ -697,7 +787,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     noMistakes: "Keine Fehler. Sehr gut!",
     weakEyebrow: "Schwachstellen",
     weakTitle: "Fragen zum Wiederholen",
-    weakIntro: "Eine Frage bleibt hier, bis du sie {streak}-mal hintereinander richtig beantwortest.",
+    weakIntro:
+      "Eine Frage bleibt hier, bis du sie {streak}-mal hintereinander richtig beantwortest.",
     weakEmpty:
       "Gerade keine Schwachstellen. Übe oder mach einen Probetest; falsch beantwortete Fragen erscheinen hier.",
     practiseWeak: "Schwachstellen üben ({count})",
@@ -706,7 +797,8 @@ export const STRINGS: Record<Locale, UIStrings> = {
     colStreak: "Serie",
     weakCleared: "Alle Schwachstellen geschafft 🎉",
     weakNone: "Keine Schwachstellen",
-    weakClearedText: "Du hast alle {total} Fragen zweimal hintereinander richtig beantwortet.",
+    weakClearedText:
+      "Du hast alle {total} Fragen zweimal hintereinander richtig beantwortet.",
     weakNothing: "Gerade nichts zu wiederholen.",
     inARow: "In Folge: {run}/{streak}",
     backPlain: "Zurück",
@@ -719,10 +811,12 @@ export const STRINGS: Record<Locale, UIStrings> = {
     overall: "Gesamt",
     overallLearned: "{mastered}/{total} gelernt",
     progressStats: "{seen} gesehen · {weak} schwach",
-    progressAccuracy: "{seen} gesehen · {weak} schwach · Trefferquote {accuracy}",
+    progressAccuracy:
+      "{seen} gesehen · {weak} schwach · Trefferquote {accuracy}",
     appearance: "Darstellung",
     backupTitle: "Backup & Wiederherstellen",
-    backupIntro: "Sichere deinen Fortschritt und deine Schwachstellen als JSON oder stelle sie aus einer Datei wieder her.",
+    backupIntro:
+      "Sichere deinen Fortschritt und deine Schwachstellen als JSON oder stelle sie aus einer Datei wieder her.",
     backupExport: "JSON-Backup exportieren",
     backupExportCsv: "Fortschritt als CSV exportieren",
     progressPrint: "Drucken",
@@ -735,10 +829,12 @@ export const STRINGS: Record<Locale, UIStrings> = {
     progressPractiseTopicAria: "Thema üben: {topic}",
     backupCsvExported: "Fortschritts-CSV heruntergeladen.",
     backupImport: "JSON-Backup importieren",
-    backupConfirm: "Aktuellen Fortschritt durch {count} gespeicherte Frage(n) aus diesem Backup ersetzen?",
+    backupConfirm:
+      "Aktuellen Fortschritt durch {count} gespeicherte Frage(n) aus diesem Backup ersetzen?",
     backupImported: "Backup wiederhergestellt ({count} gespeicherte Fragen).",
     backupExported: "Backup-Datei heruntergeladen.",
-    backupInvalid: "Backup konnte nicht importiert werden: {reason}. Dein gespeicherter Fortschritt wurde nicht verändert.",
+    backupInvalid:
+      "Backup konnte nicht importiert werden: {reason}. Dein gespeicherter Fortschritt wurde nicht verändert.",
     resetProgress: "Fortschritt zurücksetzen",
     resetConfirm: "Allen gespeicherten Fortschritt auf diesem Gerät löschen?",
     pictureAlt: "Bild zu Frage {id}",
@@ -788,7 +884,10 @@ export const STRINGS: Record<Locale, UIStrings> = {
   },
 };
 
-export function fill(template: string, vars: Record<string, string | number>): string {
+export function fill(
+  template: string,
+  vars: Record<string, string | number>,
+): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) =>
     Object.hasOwn(vars, key) ? String(vars[key]) : match,
   );
@@ -809,7 +908,10 @@ export function saveLocale(kv: KV, locale: Locale): void {
   kv.setItem(LOCALE_KEY, JSON.stringify(LocaleSchema.parse(locale)));
 }
 
-export function applyLocale(locale: Locale, root: HTMLElement = document.documentElement): void {
+export function applyLocale(
+  locale: Locale,
+  root: HTMLElement = document.documentElement,
+): void {
   root.lang = locale;
   const strings = STRINGS[locale];
   document.title = strings.documentTitle;
@@ -817,9 +919,14 @@ export function applyLocale(locale: Locale, root: HTMLElement = document.documen
   if (meta) meta.setAttribute("content", strings.metaDescription);
 }
 
-export function practiceSetTitle(key: string, t: UIStrings, officialTitle: string): string {
+export function practiceSetTitle(
+  key: string,
+  t: UIStrings,
+  officialTitle: string,
+): string {
   if (key === "all") return t.practiceSetAll;
-  if (key === "brandenburg" || key === "berlin") return t.practiceSetBrandenburg;
+  if (key === "brandenburg" || key === "berlin")
+    return t.practiceSetBrandenburg;
   if (key === "images") return t.practiceSetImages;
   return officialTitle;
 }

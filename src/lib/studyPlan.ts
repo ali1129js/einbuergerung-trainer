@@ -36,6 +36,10 @@ export const StudyPlanSchema = z.object({
   /** Individual dates explicitly overridden after applying a pattern. */
   overrides: z.record(z.string().regex(DAY_RE), DayTypeSchema),
   updatedAt: z.string().min(1),
+  /** EINB-35: the plan is paused on days before this date. Plans saved by EINB-34 get null. */
+  pausedUntil: z.string().regex(DAY_RE).nullable().default(null),
+  /** EINB-35: the last day the learner opened the plan, used to notice missed days. */
+  lastOpenedDay: z.string().regex(DAY_RE).nullable().default(null),
 });
 
 export type StudyPlan = z.infer<typeof StudyPlanSchema>;
@@ -65,11 +69,17 @@ export function isValidCalendarDay(value: string): boolean {
   if (!DAY_RE.test(value)) return false;
   const [y, m, d] = value.split("-").map(Number) as [number, number, number];
   const dt = new Date(y, m - 1, d, 12);
-  return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  return (
+    dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d
+  );
 }
 
 export function diffDays(fromDay: string, toDay: string): number {
-  const [fy, fm, fd] = fromDay.split("-").map(Number) as [number, number, number];
+  const [fy, fm, fd] = fromDay.split("-").map(Number) as [
+    number,
+    number,
+    number,
+  ];
   const [ty, tm, td] = toDay.split("-").map(Number) as [number, number, number];
   const a = Date.UTC(fy, fm - 1, fd);
   const b = Date.UTC(ty, tm - 1, td);
@@ -80,7 +90,10 @@ export type ExamDateValidation =
   | { ok: true; examDate: string | null }
   | { ok: false; reason: "invalid" | "past" };
 
-export function validateExamDate(raw: string, today: string): ExamDateValidation {
+export function validateExamDate(
+  raw: string,
+  today: string,
+): ExamDateValidation {
   const trimmed = raw.trim();
   if (trimmed === "") return { ok: true, examDate: null };
   if (!isValidCalendarDay(trimmed)) return { ok: false, reason: "invalid" };
@@ -115,6 +128,8 @@ export function createDefaultStudyPlan(now = Date.now()): StudyPlan {
     days: fillDaysFromPattern(today, pattern, PLAN_WINDOW_DAYS),
     overrides: {},
     updatedAt: new Date(now).toISOString(),
+    pausedUntil: null,
+    lastOpenedDay: null,
   };
 }
 
@@ -126,7 +141,9 @@ export function getDayType(plan: StudyPlan, day: string): DayType {
   if (stored) return stored;
   if (plan.pattern.length === 0) return "free";
   const offset = diffDays(plan.patternStartDate, day);
-  const idx = ((offset % plan.pattern.length) + plan.pattern.length) % plan.pattern.length;
+  const idx =
+    ((offset % plan.pattern.length) + plan.pattern.length) %
+    plan.pattern.length;
   return plan.pattern[idx] ?? "free";
 }
 
@@ -237,14 +254,19 @@ export function buildStudySchedule(
       if (entry.dueDate <= today) {
         overdueReviews++;
       } else {
-        scheduledReviewsByDay[entry.dueDate] = (scheduledReviewsByDay[entry.dueDate] ?? 0) + 1;
+        scheduledReviewsByDay[entry.dueDate] =
+          (scheduledReviewsByDay[entry.dueDate] ?? 0) + 1;
       }
     }
   }
 
   const dayMeta = dates.map((date) => {
     const dayType = getDayType(plan, date);
-    const minutes = dayType === "none" ? 0 : Math.max(0, plan.minutesPerDayType[dayType] ?? 0);
+    const paused = isPausedOn(plan, date);
+    const minutes =
+      paused || dayType === "none"
+        ? 0
+        : Math.max(0, plan.minutesPerDayType[dayType] ?? 0);
     const capacity = questionsForMinutes(minutes);
     return {
       date,
@@ -349,12 +371,14 @@ export function buildStudySchedule(
   });
 
   const activeStudyDaysForNew = dayMeta.filter(
-    (m, i) => m.dayType !== "none" && !(validExam !== null && i === lastStudyDayIndex),
+    (m, i) =>
+      m.dayType !== "none" && !(validExam !== null && i === lastStudyDayIndex),
   ).length;
   const suggestedExtraMinutesPerDay =
     remainingUnseen > 0
       ? Math.ceil(
-          (remainingUnseen * MINUTES_PER_QUESTION) / Math.max(1, activeStudyDaysForNew),
+          (remainingUnseen * MINUTES_PER_QUESTION) /
+            Math.max(1, activeStudyDaysForNew),
         )
       : 0;
 
@@ -384,6 +408,74 @@ export function buildStudySchedule(
   };
 }
 
+/** EINB-35: true while the plan is paused on the given day. */
+export function isPausedOn(plan: StudyPlan, day: string): boolean {
+  return plan.pausedUntil !== null && day < plan.pausedUntil;
+}
+
+/** Pauses the plan on every day before `until`. */
+export function pausePlanUntil(
+  plan: StudyPlan,
+  until: string,
+  now = Date.now(),
+): StudyPlan {
+  return {
+    ...plan,
+    pausedUntil: until,
+    updatedAt: new Date(now).toISOString(),
+  };
+}
+
+export function resumePlan(plan: StudyPlan, now = Date.now()): StudyPlan {
+  return { ...plan, pausedUntil: null, updatedAt: new Date(now).toISOString() };
+}
+
+export interface MissedDaysNotice {
+  /** Calendar days between the last visit and today. */
+  daysAway: number;
+  /** Of those days, the ones that had planned study time. */
+  missedPlannedDays: number;
+}
+
+/**
+ * EINB-35: when the learner comes back after one or more days, report how many planned study days
+ * passed without a visit. Missed days are never marked as failures.
+ */
+export function missedDaysNotice(
+  plan: StudyPlan,
+  today: string,
+): MissedDaysNotice | null {
+  const last = plan.lastOpenedDay;
+  if (last === null || last >= today) return null;
+  const daysAway = diffDays(last, today);
+  if (daysAway < 2) return null;
+  let missed = 0;
+  for (let i = 1; i < daysAway; i++) {
+    const day = addDays(last, i);
+    const type = getDayType(plan, day);
+    if (
+      type !== "none" &&
+      (plan.minutesPerDayType[type] ?? 0) > 0 &&
+      !isPausedOn(plan, day)
+    ) {
+      missed++;
+    }
+  }
+  return missed > 0 ? { daysAway, missedPlannedDays: missed } : null;
+}
+
+export function markPlanOpened(plan: StudyPlan, today: string): StudyPlan {
+  return plan.lastOpenedDay === today
+    ? plan
+    : { ...plan, lastOpenedDay: today };
+}
+
+/** Deletes only the saved plan. Question progress lives under other keys and is kept. */
+export function deleteStudyPlan(kv: KV): void {
+  // KV has no removeItem, and an empty value reads back as "no plan".
+  kv.setItem(STUDY_PLAN_KEY, "");
+}
+
 const LegacyStudyPlanV0Schema = z.object({
   version: z.literal(0).optional(),
   examDate: z.string().nullable().optional(),
@@ -396,13 +488,20 @@ const LegacyStudyPlanV0Schema = z.object({
 });
 
 /** Migrate a v0/partial or v1 study plan object to the current v1 schema. */
-export function migrateStudyPlan(raw: unknown, now = Date.now()): StudyPlan | null {
-  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
+export function migrateStudyPlan(
+  raw: unknown,
+  now = Date.now(),
+): StudyPlan | null {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw))
+    return null;
   const v1 = StudyPlanSchema.safeParse(raw);
   if (v1.success) return v1.data;
 
   const rec = raw as Record<string, unknown>;
-  if (typeof rec.version === "number" && rec.version > STUDY_PLAN_SCHEMA_VERSION) {
+  if (
+    typeof rec.version === "number" &&
+    rec.version > STUDY_PLAN_SCHEMA_VERSION
+  ) {
     return null;
   }
 
