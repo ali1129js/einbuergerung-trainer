@@ -195,7 +195,7 @@ export function composeReviewSession(
   questions: readonly Question[],
   p: Progress,
   now: number,
-  size: ReviewSize,
+  size: number,
   includeNew: boolean,
 ): Question[] {
   const due = dueQuestionsForLand(questions, p, now);

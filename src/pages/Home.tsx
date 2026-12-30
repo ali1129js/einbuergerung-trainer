@@ -7,6 +7,7 @@ import { loadMock, mockKey, type MockState } from "@/lib/mockStore";
 import { isMastered, weakIds } from "@/lib/progress";
 import { dueQuestionsForLand, formatDueDate, nextDueDateForLand } from "@/lib/schedule";
 import { browserKV } from "@/lib/storage";
+import { buildStudySchedule, loadStudyPlan } from "@/lib/studyPlan";
 import { useLand } from "@/state/LandContext";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
@@ -60,6 +61,11 @@ export function Home() {
   const weak = filterWeak(weakIds(progress)).length;
   const now = Date.now();
   const dueCount = useMemo(() => dueQuestionsForLand(QUESTIONS, progress, now).length, [QUESTIONS, progress, now]);
+  const studyPlan = useMemo(() => loadStudyPlan(browserKV(), now), [now]);
+  const todayPlan = useMemo(
+    () => (studyPlan ? buildStudySchedule(studyPlan, QUESTIONS, progress, now).todayPlan : null),
+    [studyPlan, QUESTIONS, progress, now],
+  );
   const nextDue = useMemo(() => nextDueDateForLand(QUESTIONS, progress, now), [QUESTIONS, progress, now]);
   // Home mounts each time it opens, so this reads the saved test again on every visit.
   const savedMock = useMemo(() => readSavedMock(land), [land]);
@@ -78,6 +84,53 @@ export function Home() {
         </div>
       </section>
       {runningMock && <RunningMockNotice mock={runningMock} />}
+      <section className="card stack" data-testid="home-study-plan-card">
+        <div className="row" style={{ gap: 8 }}>
+          <h2>{t.homePlanTitle}</h2>
+          <span className="spacer" />
+          {todayPlan ? (
+            <>
+              {todayPlan.totalQuestions > 0 && (
+                <Link
+                  href="/review"
+                  className="btn btn--primary"
+                  data-testid="home-plan-start"
+                  onClick={() => {
+                    try {
+                      window.sessionStorage.setItem("einb-trainer.planned-session-count", String(todayPlan.totalQuestions));
+                    } catch {
+                      // ignore storage errors
+                    }
+                  }}
+                >
+                  {t.homePlanStart}
+                </Link>
+              )}
+              <Link href="/plan" className="btn">
+                {t.homePlanEdit}
+              </Link>
+            </>
+          ) : (
+            <Link href="/plan" className="btn" data-testid="home-plan-setup">
+              {t.homePlanSetup}
+            </Link>
+          )}
+        </div>
+        {todayPlan ? (
+          <p className="muted small" data-testid="home-plan-summary">
+            {todayPlan.minutes > 0 && todayPlan.totalQuestions > 0
+              ? fill(t.homePlanMinutesQuestions, {
+                  minutes: todayPlan.minutes,
+                  questions: todayPlan.totalQuestions,
+                  reviews: todayPlan.reviewQuestions,
+                  newCount: todayPlan.newQuestions,
+                })
+              : t.homePlanNoStudyToday}
+          </p>
+        ) : (
+          <p className="muted small">{t.homePlanSetupHint}</p>
+        )}
+      </section>
       <section className="card stack" data-testid="due-today-card">
         <div className="row" style={{ gap: 8 }}>
           <h2>{t.homeDueTitle}</h2>

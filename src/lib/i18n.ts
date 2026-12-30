@@ -68,6 +68,52 @@ export interface UIStrings {
   reviewSizeOption: string;
   reviewIncludeNew: string;
   reviewStart: string;
+  navPlan: string;
+  homePlanTitle: string;
+  homePlanMinutesQuestions: string;
+  homePlanNoStudyToday: string;
+  homePlanStart: string;
+  homePlanEdit: string;
+  homePlanSetup: string;
+  homePlanSetupHint: string;
+  planEyebrow: string;
+  planTitle: string;
+  planIntro: string;
+  planExamDateLabel: string;
+  planExamDateHint: string;
+  planExamDateClear: string;
+  planExamDateInvalid: string;
+  planExamDatePast: string;
+  planMinutesHeading: string;
+  planMinutesUnit: string;
+  planPatternHeading: string;
+  planPatternHint: string;
+  planPatternAddDay: string;
+  planPatternRemoveDay: string;
+  planPatternApply: string;
+  planPatternReset: string;
+  planDaysHeading: string;
+  planDaysHint: string;
+  planScheduleHeading: string;
+  planHorizonExam: string;
+  planHorizonDefault: string;
+  planInsufficientTitle: string;
+  planInsufficientBody: string;
+  planAllCovered: string;
+  planColDate: string;
+  planColShift: string;
+  planColMinutes: string;
+  planColReviews: string;
+  planColNew: string;
+  planColTotal: string;
+  planBadgeReviewOnly: string;
+  planBadgeOverride: string;
+  planDayEarly: string;
+  planDayLate: string;
+  planDayNight: string;
+  planDayFree: string;
+  planDayNone: string;
+  planSavedNote: string;
   reviewEmpty: string;
   reviewDoneTitle: string;
   reviewDoneScore: string;
@@ -283,6 +329,52 @@ export const STRINGS: Record<Locale, UIStrings> = {
     reviewSizeOption: "{n} questions",
     reviewIncludeNew: "Add unseen questions if fewer than the chosen number are due",
     reviewStart: "Start review ({count})",
+    navPlan: "Study plan",
+    homePlanTitle: "Today's study plan",
+    homePlanMinutesQuestions: "{minutes} min planned · {questions} questions ({reviews} review, {newCount} new)",
+    homePlanNoStudyToday: "No study planned for today.",
+    homePlanStart: "Start today's session",
+    homePlanEdit: "Edit plan",
+    homePlanSetup: "Set up study plan",
+    homePlanSetupHint: "Plan around early, late and night shifts with an optional exam date.",
+    planEyebrow: "Shift-friendly plan",
+    planTitle: "Study plan",
+    planIntro: "Mark each of the next 28 days by shift type. Your plan stays in this browser and is included in backups.",
+    planExamDateLabel: "Exam date (optional)",
+    planExamDateHint: "Leave empty to plan the next 14 days. The last study day before the exam is kept for review.",
+    planExamDateClear: "Clear date",
+    planExamDateInvalid: "Please enter a valid calendar date (YYYY-MM-DD).",
+    planExamDatePast: "The exam date must be after today.",
+    planMinutesHeading: "Minutes per day type",
+    planMinutesUnit: "min",
+    planPatternHeading: "Repeating shift pattern",
+    planPatternHint: "Build your shift cycle and fill the next 28 days. You can still override individual days below.",
+    planPatternAddDay: "Add day to pattern",
+    planPatternRemoveDay: "Remove last day",
+    planPatternApply: "Fill 28 days from pattern",
+    planPatternReset: "Reset defaults",
+    planDaysHeading: "Next 28 days (override individual days)",
+    planDaysHint: "Changes apply immediately to your schedule.",
+    planScheduleHeading: "Planned sessions",
+    planHorizonExam: "Planning until {date} (last study day kept for review).",
+    planHorizonDefault: "No exam date set. Planning the next {days} days.",
+    planInsufficientTitle: "Not enough study time for all unseen questions",
+    planInsufficientBody: "{remaining} unseen questions would remain uncovered. Adding about {extra} min per study day would cover them, or you can keep this lighter pace.",
+    planAllCovered: "All {total} unseen questions fit within your planned study days.",
+    planColDate: "Date",
+    planColShift: "Day type",
+    planColMinutes: "Minutes",
+    planColReviews: "Reviews",
+    planColNew: "New",
+    planColTotal: "Total",
+    planBadgeReviewOnly: "Final review",
+    planBadgeOverride: "Custom",
+    planDayEarly: "Early shift",
+    planDayLate: "Late shift",
+    planDayNight: "Night shift",
+    planDayFree: "Free day",
+    planDayNone: "No study",
+    planSavedNote: "Saved in this browser only.",
     reviewEmpty: "No questions are ready for this session.",
     reviewDoneTitle: "Review complete",
     reviewDoneScore: "{right} of {done} correct.",
@@ -497,6 +589,52 @@ export const STRINGS: Record<Locale, UIStrings> = {
     reviewSizeOption: "{n} Fragen",
     reviewIncludeNew: "Ungesehene Fragen hinzufügen, wenn weniger fällig sind",
     reviewStart: "Wiederholung starten ({count})",
+    navPlan: "Lernplan",
+    homePlanTitle: "Heutiger Lernplan",
+    homePlanMinutesQuestions: "{minutes} Min. geplant · {questions} Fragen ({reviews} Wiederholung, {newCount} neu)",
+    homePlanNoStudyToday: "Für heute ist kein Lernen eingeplant.",
+    homePlanStart: "Heutige Einheit starten",
+    homePlanEdit: "Plan bearbeiten",
+    homePlanSetup: "Lernplan erstellen",
+    homePlanSetupHint: "Plane rund um Früh-, Spät- und Nachtschichten mit optionalem Prüfungstermin.",
+    planEyebrow: "Schichtfreundlicher Plan",
+    planTitle: "Lernplan",
+    planIntro: "Markiere jeden der nächsten 28 Tage nach Schichtart. Dein Plan bleibt nur in diesem Browser und wird in Sicherungen gespeichert.",
+    planExamDateLabel: "Prüfungstermin (optional)",
+    planExamDateHint: "Leer lassen für die nächsten 14 Tage. Der letzte Lerntag vor der Prüfung bleibt für Wiederholungen reserviert.",
+    planExamDateClear: "Datum löschen",
+    planExamDateInvalid: "Bitte gib ein gültiges Kalenderdatum ein (JJJJ-MM-TT).",
+    planExamDatePast: "Der Prüfungstermin muss nach heute liegen.",
+    planMinutesHeading: "Minuten pro Tagestyp",
+    planMinutesUnit: "Min.",
+    planPatternHeading: "Wiederkehrendes Schichtmuster",
+    planPatternHint: "Stelle deinen Schichtrhythmus zusammen und fülle damit die nächsten 28 Tage. Einzelne Tage lassen sich unten überschreiben.",
+    planPatternAddDay: "Tag zum Muster hinzufügen",
+    planPatternRemoveDay: "Letzten Tag entfernen",
+    planPatternApply: "28 Tage mit Muster füllen",
+    planPatternReset: "Standardwerte laden",
+    planDaysHeading: "Nächste 28 Tage (einzelne Tage anpassen)",
+    planDaysHint: "Änderungen wirken sich sofort auf deinen Plan aus.",
+    planScheduleHeading: "Geplante Lerneinheiten",
+    planHorizonExam: "Planung bis {date} (letzter Lerntag bleibt für Wiederholungen).",
+    planHorizonDefault: "Kein Prüfungstermin gesetzt. Planung für die nächsten {days} Tage.",
+    planInsufficientTitle: "Die eingeplante Zeit reicht nicht für alle ungesehenen Fragen",
+    planInsufficientBody: "{remaining} ungesehene Fragen würden offen bleiben. Etwa {extra} Min. zusätzlich pro Lerntag würden reichen, oder du bleibst bei diesem Tempo.",
+    planAllCovered: "Alle {total} ungesehenen Fragen passen in deine geplanten Lerntage.",
+    planColDate: "Datum",
+    planColShift: "Tagestyp",
+    planColMinutes: "Minuten",
+    planColReviews: "Wiederh.",
+    planColNew: "Neu",
+    planColTotal: "Gesamt",
+    planBadgeReviewOnly: "Abschluss-Wiederh.",
+    planBadgeOverride: "Angepasst",
+    planDayEarly: "Frühschicht",
+    planDayLate: "Spätschicht",
+    planDayNight: "Nachtschicht",
+    planDayFree: "Freier Tag",
+    planDayNone: "Kein Lernen",
+    planSavedNote: "Wird nur in diesem Browser gespeichert.",
     reviewEmpty: "Für diesen Durchgang sind keine Fragen bereit.",
     reviewDoneTitle: "Wiederholung abgeschlossen",
     reviewDoneScore: "{right} von {done} richtig.",

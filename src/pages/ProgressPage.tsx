@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { TopicBar } from "@/components/AppShell";
 import { ThemeOptions } from "@/components/ThemePicker";
 import { downloadProgressBackup, parseProgressBackup } from "@/lib/backup";
+import { loadStudyPlan, saveStudyPlan } from "@/lib/studyPlan";
+import { browserKV } from "@/lib/storage";
 import { downloadProgressCsv } from "@/lib/progressCsv";
 import { downloadProgressMarkdown, formatProgressMarkdown } from "@/lib/progressMarkdown";
 import { fill } from "@/lib/i18n";
@@ -42,7 +44,8 @@ export function ProgressPage() {
   }
 
   function handleExport(): void {
-    downloadProgressBackup(progress);
+    const plan = loadStudyPlan(browserKV());
+    downloadProgressBackup(progress, new Date(), plan);
     setBackupNotice({ kind: "ok", text: t.backupExported });
   }
 
@@ -67,6 +70,9 @@ export function ProgressPage() {
     if (!confirmed) return;
 
     replace(parsed.progress);
+    if (parsed.studyPlan) {
+      saveStudyPlan(browserKV(), parsed.studyPlan);
+    }
     setBackupNotice({ kind: "ok", text: fill(t.backupImported, { count: parsed.entryCount }) });
   }
 

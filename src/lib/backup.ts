@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { EntrySchema, ProgressSchema, type Entry, type Progress } from "./progress";
 import { migrateProgress } from "./schedule";
+import { migrateStudyPlan, StudyPlanSchema, type StudyPlan } from "./studyPlan";
 
 export const BACKUP_APP = "einbuergerung-trainer" as const;
 export const BACKUP_SCHEMA_VERSION = 1 as const;
@@ -10,12 +11,13 @@ export const ProgressBackupSchema = z.object({
   schemaVersion: z.literal(BACKUP_SCHEMA_VERSION),
   exportedAt: z.string().min(1),
   progress: ProgressSchema,
+  studyPlan: StudyPlanSchema.nullable().optional(),
 });
 
 export type ProgressBackup = z.infer<typeof ProgressBackupSchema>;
 
 export type ParseBackupResult =
-  | { ok: true; progress: Progress; migrated: boolean; entryCount: number }
+  | { ok: true; progress: Progress; studyPlan: StudyPlan | null; migrated: boolean; entryCount: number }
   | { ok: false; error: string };
 
 const LegacyEntrySchema = z.object({
@@ -32,12 +34,17 @@ const LegacyV0Schema = z.object({
   entries: z.record(z.string(), LegacyEntrySchema),
 });
 
-export function serializeProgressBackup(progress: Progress, now: Date = new Date()): string {
+export function serializeProgressBackup(
+  progress: Progress,
+  now: Date = new Date(),
+  studyPlan: StudyPlan | null = null,
+): string {
   const payload: ProgressBackup = {
     app: BACKUP_APP,
     schemaVersion: BACKUP_SCHEMA_VERSION,
     exportedAt: now.toISOString(),
     progress: ProgressSchema.parse(progress),
+    ...(studyPlan ? { studyPlan: StudyPlanSchema.parse(studyPlan) } : {}),
   };
   return JSON.stringify(payload, null, 2);
 }
@@ -73,12 +80,32 @@ export function parseProgressBackup(raw: string): ParseBackupResult {
   const envelope = ProgressBackupSchema.safeParse(data);
   if (envelope.success) {
     const progress = migrateProgress(envelope.data.progress);
+    const studyPlan = envelope.data.studyPlan ?? null;
     return {
       ok: true,
       progress,
+      studyPlan,
       migrated: false,
       entryCount: Object.keys(progress.entries).length,
     };
+  }
+
+  // Envelope with a legacy/v0 studyPlan field: migrate studyPlan if present
+  if (record.app === BACKUP_APP && record.schemaVersion === BACKUP_SCHEMA_VERSION && "studyPlan" in record) {
+    const withoutPlan = ProgressBackupSchema.safeParse({ ...record, studyPlan: undefined });
+    if (withoutPlan.success) {
+      const migratedPlan = migrateStudyPlan(record.studyPlan);
+      if (migratedPlan !== null || record.studyPlan === null) {
+        const progress = migrateProgress(withoutPlan.data.progress);
+        return {
+          ok: true,
+          progress,
+          studyPlan: migratedPlan,
+          migrated: true,
+          entryCount: Object.keys(progress.entries).length,
+        };
+      }
+    }
   }
 
   // Migrate raw v1 Progress object (without backup envelope)
@@ -87,6 +114,7 @@ export function parseProgressBackup(raw: string): ParseBackupResult {
     return {
       ok: true,
       progress: migrateProgress(rawV1.data),
+      studyPlan: null,
       migrated: true,
       entryCount: Object.keys(rawV1.data.entries).length,
     };
@@ -113,6 +141,7 @@ export function parseProgressBackup(raw: string): ParseBackupResult {
       return {
         ok: true,
         progress: migrated,
+        studyPlan: null,
         migrated: true,
         entryCount: Object.keys(migrated.entries).length,
       };
@@ -124,8 +153,12 @@ export function parseProgressBackup(raw: string): ParseBackupResult {
   return { ok: false, error: detail };
 }
 
-export function downloadProgressBackup(progress: Progress, now: Date = new Date()): void {
-  const json = serializeProgressBackup(progress, now);
+export function downloadProgressBackup(
+  progress: Progress,
+  now: Date = new Date(),
+  studyPlan: StudyPlan | null = null,
+): void {
+  const json = serializeProgressBackup(progress, now, studyPlan);
   const blob = new Blob([json], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const day = now.toISOString().slice(0, 10);

@@ -28,7 +28,21 @@ export function Review() {
 
   const [size, setSizeState] = useState<ReviewSize>(() => loadReviewSize(kv));
   const [includeNew, setIncludeNewState] = useState<boolean>(() => loadReviewIncludeNew(kv));
-  const [session, setSession] = useState<Question[] | null>(null);
+  const [session, setSession] = useState<Question[] | null>(() => {
+    try {
+      const raw = window.sessionStorage.getItem("einb-trainer.planned-session-count");
+      if (!raw) return null;
+      window.sessionStorage.removeItem("einb-trainer.planned-session-count");
+      const count = Number.parseInt(raw, 10);
+      if (Number.isFinite(count) && count > 0) {
+        const picked = composeReviewSession(questions, progress, Date.now(), count, true);
+        return picked.length > 0 ? picked : null;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return null;
+  });
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | undefined>(undefined);
   const [doneCount, setDoneCount] = useState(0);

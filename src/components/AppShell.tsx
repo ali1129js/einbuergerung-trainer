@@ -25,6 +25,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     { href: "/practice", label: t.navPractice },
     { href: "/test", label: t.navMock },
     { href: "/weak", label: t.navWeak },
+    { href: "/plan", label: t.navPlan },
     { href: "/progress", label: t.navProgress },
   ];
   return (

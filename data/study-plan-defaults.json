@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "planWindowDays": 28,
+  "defaultHorizonDays": 14,
+  "minutesPerQuestion": 1.5,
+  "minutesPerDayType": {
+    "early": 20,
+    "late": 20,
+    "night": 10,
+    "free": 45,
+    "none": 0
+  },
+  "defaultPattern": [
+    "early",
+    "early",
+    "late",
+    "late",
+    "night",
+    "night",
+    "free",
+    "free"
+  ]
+}
