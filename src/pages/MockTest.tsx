@@ -14,6 +14,7 @@ import {
 } from "@/lib/mockTest";
 import { formatMockResultText } from "@/lib/mockResultText";
 import { loadMock, mockKey, saveMock, type MockState } from "@/lib/mockStore";
+import { recordMockResult } from "@/lib/mockHistory";
 import { useLand } from "@/state/LandContext";
 import { BY_ID } from "@/lib/questions";
 import { browserKV } from "@/lib/storage";
@@ -43,6 +44,7 @@ export function MockTest() {
   const finish = (s: MockState, at: number) => {
     const done = { ...s, finishedAt: at };
     setState(done);
+    recordMockResult(kv, land, done);
     recordMany(
       s.ids
         .filter((qid) => s.answers[qid] !== undefined)

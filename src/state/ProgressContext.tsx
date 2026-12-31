@@ -1,3 +1,4 @@
+import { clearMockHistory } from "@/lib/mockHistory";
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { clearAllPracticeSessions } from "@/lib/practiceSession";
 import { emptyProgress, ProgressSchema, recordAnswer, type Progress } from "@/lib/progress";
@@ -51,6 +52,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       reset: () => {
         update(() => emptyProgress());
         clearSessions();
+        clearMockHistory(browserKV());
       },
     }),
     [progress, initial, update, resetCount, clearSessions]

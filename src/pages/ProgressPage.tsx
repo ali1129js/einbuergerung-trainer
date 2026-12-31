@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { TopicBar } from "@/components/AppShell";
 import { ThemeOptions } from "@/components/ThemePicker";
 import { downloadProgressBackup, parseProgressBackup } from "@/lib/backup";
+import { exportMockHistory, importMockHistory } from "@/lib/mockHistory";
+import { MockHistoryPanel } from "@/components/MockHistoryPanel";
 import { loadStudyPlan, saveStudyPlan } from "@/lib/studyPlan";
 import { browserKV } from "@/lib/storage";
 import { downloadProgressCsv } from "@/lib/progressCsv";
@@ -45,7 +47,7 @@ export function ProgressPage() {
 
   function handleExport(): void {
     const plan = loadStudyPlan(browserKV());
-    downloadProgressBackup(progress, new Date(), plan);
+    downloadProgressBackup(progress, new Date(), plan, exportMockHistory(browserKV()));
     setBackupNotice({ kind: "ok", text: t.backupExported });
   }
 
@@ -72,6 +74,9 @@ export function ProgressPage() {
     replace(parsed.progress);
     if (parsed.studyPlan) {
       saveStudyPlan(browserKV(), parsed.studyPlan);
+    }
+    if (parsed.mockHistory) {
+      importMockHistory(browserKV(), parsed.mockHistory);
     }
     setBackupNotice({ kind: "ok", text: fill(t.backupImported, { count: parsed.entryCount }) });
   }
@@ -193,6 +198,7 @@ export function ProgressPage() {
         <h2 id="appearance-h">{t.appearance}</h2>
         <ThemeOptions />
       </section>
+      <MockHistoryPanel />
       <button
         className="btn btn--danger print-hide"
         onClick={() => {

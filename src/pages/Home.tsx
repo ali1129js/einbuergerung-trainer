@@ -1,3 +1,4 @@
+import { MockHistoryPanel } from "@/components/MockHistoryPanel";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { Kpi } from "@/components/AppShell";
@@ -141,6 +142,7 @@ export function Home() {
       <section className="hero">
         <span className="eyebrow">{t.homeEyebrow}</span>
         <h1>{t.homeTitle}</h1>
+        <MockHistoryPanel compact />
         <p>{fill(t.homeIntro, { total: MOCK_TOTAL, pass: PASS_MARK })}</p>
         <div className="kpis">
           <Kpi label={t.kpiSeen} value={`${seen}/310`} accent="blue" />

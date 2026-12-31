@@ -2,6 +2,7 @@ import { z } from "zod";
 import { EntrySchema, ProgressSchema, type Entry, type Progress } from "./progress";
 import { migrateProgress } from "./schedule";
 import { migrateStudyPlan, StudyPlanSchema, type StudyPlan } from "./studyPlan";
+import { MockHistoryEntrySchema, type MockHistoryEntry } from "./mockHistory";
 
 export const BACKUP_APP = "einbuergerung-trainer" as const;
 export const BACKUP_SCHEMA_VERSION = 1 as const;
@@ -12,12 +13,13 @@ export const ProgressBackupSchema = z.object({
   exportedAt: z.string().min(1),
   progress: ProgressSchema,
   studyPlan: StudyPlanSchema.nullable().optional(),
+  mockHistory: z.array(MockHistoryEntrySchema).optional(),
 });
 
 export type ProgressBackup = z.infer<typeof ProgressBackupSchema>;
 
 export type ParseBackupResult =
-  | { ok: true; progress: Progress; studyPlan: StudyPlan | null; migrated: boolean; entryCount: number }
+  | { ok: true; progress: Progress; studyPlan: StudyPlan | null; migrated: boolean; entryCount: number; mockHistory?: MockHistoryEntry[] }
   | { ok: false; error: string };
 
 const LegacyEntrySchema = z.object({
@@ -38,6 +40,7 @@ export function serializeProgressBackup(
   progress: Progress,
   now: Date = new Date(),
   studyPlan: StudyPlan | null = null,
+  mockHistory?: MockHistoryEntry[],
 ): string {
   const payload: ProgressBackup = {
     app: BACKUP_APP,
@@ -45,6 +48,7 @@ export function serializeProgressBackup(
     exportedAt: now.toISOString(),
     progress: ProgressSchema.parse(progress),
     ...(studyPlan ? { studyPlan: StudyPlanSchema.parse(studyPlan) } : {}),
+    ...(mockHistory ? { mockHistory } : {}),
   };
   return JSON.stringify(payload, null, 2);
 }
@@ -87,6 +91,7 @@ export function parseProgressBackup(raw: string): ParseBackupResult {
       studyPlan,
       migrated: false,
       entryCount: Object.keys(progress.entries).length,
+      ...(envelope.data.mockHistory ? { mockHistory: envelope.data.mockHistory } : {}),
     };
   }
 
@@ -157,8 +162,9 @@ export function downloadProgressBackup(
   progress: Progress,
   now: Date = new Date(),
   studyPlan: StudyPlan | null = null,
+  mockHistory?: MockHistoryEntry[],
 ): void {
-  const json = serializeProgressBackup(progress, now, studyPlan);
+  const json = serializeProgressBackup(progress, now, studyPlan, mockHistory);
   const blob = new Blob([json], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const day = now.toISOString().slice(0, 10);
