@@ -151,6 +151,12 @@ export interface UIStrings {
   setScore: string;
   backToTopics: string;
   practiceProgress: string;
+  practiceResume: string;
+  practiceEnd: string;
+  practiceConflictTitle: string;
+  practiceConflictText: string;
+  practiceReplace: string;
+  practiceSaveFailed: string;
   back: string;
   skip: string;
   next: string;
@@ -445,6 +451,12 @@ export const STRINGS: Record<Locale, UIStrings> = {
     setScore: "{right} of {done} correct.",
     backToTopics: "Back to topics",
     practiceProgress: "{pos}/{total} · {right}/{done} correct",
+    practiceResume: "Resume practice",
+    practiceEnd: "End practice",
+    practiceConflictTitle: "You have an unfinished practice session",
+    practiceConflictText: "You have not finished {saved}. Resume that session, or replace it with a new session of {next}.",
+    practiceReplace: "Replace with {next}",
+    practiceSaveFailed: "This practice session could not be saved. You can continue practising, but the session cannot be resumed after you leave or reload.",
     back: "← Back",
     skip: "Skip →",
     next: "Next →",
@@ -748,6 +760,12 @@ export const STRINGS: Record<Locale, UIStrings> = {
     setScore: "{right} von {done} richtig.",
     backToTopics: "Zurück zu den Themen",
     practiceProgress: "{pos}/{total} · {right}/{done} richtig",
+    practiceResume: "Übung fortsetzen",
+    practiceEnd: "Übung beenden",
+    practiceConflictTitle: "Du hast eine unvollendete Übung",
+    practiceConflictText: "Du hast {saved} noch nicht beendet. Setze diese Übung fort oder ersetze sie durch eine neue Übung: {next}.",
+    practiceReplace: "Ersetzen durch {next}",
+    practiceSaveFailed: "Diese Übung konnte nicht gespeichert werden. Du kannst weiterüben, aber die Übung lässt sich nach dem Verlassen oder Neuladen nicht fortsetzen.",
     back: "← Zurück",
     skip: "Überspringen →",
     next: "Weiter →",

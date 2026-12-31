@@ -31,6 +31,7 @@ import {
 } from "@/lib/studyPlan";
 import { localDay } from "@/lib/schedule";
 import { dayTypeLabel } from "./StudyPlan";
+import { ResumePractice } from "./Practice";
 import { useLand } from "@/state/LandContext";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
@@ -147,6 +148,7 @@ export function Home() {
           <Kpi label={t.kpiWeak} value={weak} accent="red" />
         </div>
       </section>
+      <ResumePractice />
       {runningMock && <RunningMockNotice mock={runningMock} />}
       <section className="card stack" data-testid="home-study-plan-card">
         <div className="row" style={{ gap: 8 }}>
