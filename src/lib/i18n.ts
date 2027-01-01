@@ -114,6 +114,25 @@ export interface UIStrings {
   planDayFree: string;
   planDayNone: string;
   planSavedNote: string;
+  calendarHeading: string;
+  calendarIntro: string;
+  calendarTime: string;
+  calendarIncludeExam: string;
+  calendarExport: string;
+  calendarInfo: string;
+  calendarRemoved: string;
+  calendarEmpty: string;
+  calendarInvalid: string;
+  calendarDst: string;
+  calendarCount: string;
+  calendarDownloaded: string;
+  calendarFailed: string;
+  calendarNotSaved: string;
+  calendarStudyTitle: string;
+  calendarReviewTitle: string;
+  calendarExamTitle: string;
+  calendarDescription: string;
+  calendarOpenTrainer: string;
   planMissedNotice: string;
   planMissedNoticeOne: string;
   planTodayTypeLabel: string;
@@ -409,6 +428,25 @@ export const STRINGS: Record<Locale, UIStrings> = {
     planDayFree: "Free day",
     planDayNone: "No study",
     planSavedNote: "Saved in this browser only.",
+    calendarHeading: "Calendar",
+    calendarIntro: "Choose a start time for each type of day. All times are Europe/Berlin.",
+    calendarTime: "Start time",
+    calendarIncludeExam: "Also add the exam as an all-day event",
+    calendarExport: "Export to calendar",
+    calendarInfo: "The .ics file is created in your browser; no calendar account is needed. Each date keeps the same event ID, so calendars that support updates replace earlier events when you import an updated plan. Some calendars may create duplicates.",
+    calendarRemoved: "If a previously exported day is now a day without study, remove that event from your calendar if it remains there.",
+    calendarEmpty: "There are no upcoming study days to export. Plan some study time or include the exam.",
+    calendarInvalid: "Enter a valid start time for every type of day.",
+    calendarDst: "If a start time does not exist when the clocks go forward, the event starts one hour later.",
+    calendarCount: "Events in this export: {count}",
+    calendarDownloaded: "Calendar file downloaded.",
+    calendarFailed: "The calendar file could not be downloaded.",
+    calendarNotSaved: "Your calendar settings could not be saved in this browser.",
+    calendarStudyTitle: "Citizenship test: study session",
+    calendarReviewTitle: "Citizenship test: final review",
+    calendarExamTitle: "Citizenship test",
+    calendarDescription: "{minutes} min; {shift}, {questions} planned questions.",
+    calendarOpenTrainer: "Open the trainer",
     planMissedNotice:
       "Welcome back. {count} planned study days passed since your last visit. Your unfinished new questions are spread over the remaining days, and due reviews keep priority. Missed days are not counted as failures.",
     planMissedNoticeOne:
@@ -717,6 +755,25 @@ export const STRINGS: Record<Locale, UIStrings> = {
     planDayFree: "Freier Tag",
     planDayNone: "Kein Lernen",
     planSavedNote: "Wird nur in diesem Browser gespeichert.",
+    calendarHeading: "Kalender",
+    calendarIntro: "Wählen Sie für jeden Tagestyp eine Startzeit. Alle Zeiten gelten für Europe/Berlin.",
+    calendarTime: "Startzeit",
+    calendarIncludeExam: "Prüfung zusätzlich als ganztägigen Termin hinzufügen",
+    calendarExport: "In Kalender exportieren",
+    calendarInfo: "Die .ics-Datei wird in Ihrem Browser erstellt; ein Kalenderkonto ist nicht nötig. Jedes Datum behält dieselbe Termin-ID. Kalender mit Aktualisierungsfunktion ersetzen beim Import eines neuen Plans frühere Termine. Manche Kalender können Duplikate anlegen.",
+    calendarRemoved: "Wenn ein zuvor exportierter Tag jetzt kein Lerntag mehr ist, löschen Sie diesen Termin aus Ihrem Kalender, falls er dort noch steht.",
+    calendarEmpty: "Es gibt keine kommenden Lerntage zum Exportieren. Planen Sie Lernzeit oder fügen Sie die Prüfung hinzu.",
+    calendarInvalid: "Geben Sie für jeden Tagestyp eine gültige Startzeit ein.",
+    calendarDst: "Wenn eine Startzeit bei der Umstellung auf Sommerzeit nicht existiert, beginnt der Termin eine Stunde später.",
+    calendarCount: "Termine in diesem Export: {count}",
+    calendarDownloaded: "Kalenderdatei heruntergeladen.",
+    calendarFailed: "Die Kalenderdatei konnte nicht heruntergeladen werden.",
+    calendarNotSaved: "Ihre Kalendereinstellungen konnten in diesem Browser nicht gespeichert werden.",
+    calendarStudyTitle: "Einbürgerungstest: Lerneinheit",
+    calendarReviewTitle: "Einbürgerungstest: Abschlusswiederholung",
+    calendarExamTitle: "Einbürgerungstest",
+    calendarDescription: "{minutes} Min.; {shift}, {questions} geplante Fragen.",
+    calendarOpenTrainer: "Trainer öffnen",
     planMissedNotice:
       "Willkommen zurück. Seit Ihrem letzten Besuch sind {count} geplante Lerntage vergangen. Ihre noch offenen neuen Fragen werden auf die verbleibenden Tage verteilt, fällige Wiederholungen haben Vorrang. Verpasste Tage zählen nicht als Fehler.",
     planMissedNoticeOne:

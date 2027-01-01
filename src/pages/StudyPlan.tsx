@@ -27,6 +27,7 @@ import {
   type DayType,
   type StudyPlan,
 } from "@/lib/studyPlan";
+import { StudyCalendarExport } from "@/components/StudyCalendarExport";
 import { useLand } from "@/state/LandContext";
 import { useLocale } from "@/state/LocaleContext";
 import { useProgress } from "@/state/ProgressContext";
@@ -456,6 +457,8 @@ export function StudyPlanPage() {
           })}
         </div>
       </section>
+
+      <StudyCalendarExport schedule={schedule} kv={kv} now={now} />
 
       <section className="card stack" data-testid="plan-schedule-section">
         <div className="row" style={{ gap: 8, alignItems: "center" }}>

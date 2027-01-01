@@ -1,0 +1,10 @@
+{
+  "trainerUrl": "https://einbuergerung-trainer.vercel.app/#/plan",
+  "timeZone": "Europe/Berlin",
+  "times": {
+    "early": "18:00",
+    "late": "10:00",
+    "night": "16:00",
+    "free": "10:00"
+  }
+}
