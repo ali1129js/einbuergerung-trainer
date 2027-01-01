@@ -16,6 +16,8 @@ export const MockHistoryEntrySchema = z.object({
   score: z.number().int().min(0),
   answered: z.number().int().min(0),
   mistakesByTopic: z.record(z.string(), z.number().int().min(0)),
+  /** EINB-40: wrong or unanswered questions. Older history entries did not store these ids. */
+  missedQuestionIds: z.array(z.string()).max(100).optional(),
 });
 export type MockHistoryEntry = z.infer<typeof MockHistoryEntrySchema>;
 
@@ -70,6 +72,7 @@ export function entryFromMock(land: LandName, state: MockState): MockHistoryEntr
     score: result.correct,
     answered: result.answered,
     mistakesByTopic,
+    missedQuestionIds: [...result.mistakes],
   };
 }
 
@@ -106,6 +109,15 @@ export function migrateMockHistory(kv: KV): MockHistoryEntry[] {
     const saved = loadMock(kv, mockKey(land));
     if (!saved || saved.finishedAt === undefined) continue;
     const id = historyId(land, saved);
+    const existing = entries.find((entry) => entry.id === id);
+    if (existing && existing.missedQuestionIds === undefined) {
+      entries = entries.map((entry) =>
+        entry.id === id
+          ? { ...entry, missedQuestionIds: [...scoreMockTest(saved.ids, saved.answers, BY_ID).mistakes] }
+          : entry,
+      );
+      changed = true;
+    }
     if (migrated.includes(id)) continue;
     migrated.push(id);
     changed = true;

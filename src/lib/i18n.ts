@@ -114,6 +114,26 @@ export interface UIStrings {
   planDayFree: string;
   planDayNone: string;
   planSavedNote: string;
+  revisionPrint: string;
+  revisionTitle: string;
+  revisionIntro: string;
+  revisionBack: string;
+  revisionSource: string;
+  revisionWeak: string;
+  revisionMock: string;
+  revisionTopic: string;
+  revisionTopicLabel: string;
+  revisionLimit: string;
+  revisionAll: string;
+  revisionInclude: string;
+  revisionIncludeArabic: string;
+  revisionLand: string;
+  revisionDisclaimer: string;
+  revisionCount: string;
+  revisionEmpty: string;
+  revisionAnswers: string;
+  revisionOld: string;
+  revisionArabicLabel: string;
   calendarHeading: string;
   calendarIntro: string;
   calendarTime: string;
@@ -428,6 +448,26 @@ export const STRINGS: Record<Locale, UIStrings> = {
     planDayFree: "Free day",
     planDayNone: "No study",
     planSavedNote: "Saved in this browser only.",
+    revisionPrint: "Print revision sheet",
+    revisionTitle: "Personal revision sheet",
+    revisionIntro: "Choose questions for a printable sheet. The answers are in a separate section at the end.",
+    revisionBack: "Back to progress",
+    revisionSource: "Questions",
+    revisionWeak: "Weak questions",
+    revisionMock: "Missed in the last three mock tests",
+    revisionTopic: "One topic",
+    revisionTopicLabel: "Topic",
+    revisionLimit: "Maximum number of questions",
+    revisionAll: "All",
+    revisionInclude: "Include explanations",
+    revisionIncludeArabic: "Include Arabic explanations",
+    revisionLand: "State: {land}",
+    revisionDisclaimer: "Explanations are learning aids and are not official BAMF content.",
+    revisionCount: "{shown} of {matching} matching questions",
+    revisionEmpty: "No questions match this selection. Choose another selection to print a revision sheet.",
+    revisionAnswers: "Answers",
+    revisionOld: "Older mock tests did not save which questions were missed. Only available details from the last three mock tests for this state are included.",
+    revisionArabicLabel: "محتوى تعليمي غير رسمي · Lernhilfe, nicht offiziell · Learning aid, not official",
     calendarHeading: "Calendar",
     calendarIntro: "Choose a start time for each type of day. All times are Europe/Berlin.",
     calendarTime: "Start time",
@@ -755,6 +795,26 @@ export const STRINGS: Record<Locale, UIStrings> = {
     planDayFree: "Freier Tag",
     planDayNone: "Kein Lernen",
     planSavedNote: "Wird nur in diesem Browser gespeichert.",
+    revisionPrint: "Lernblatt drucken",
+    revisionTitle: "Persönliches Lernblatt",
+    revisionIntro: "Wählen Sie Fragen für ein druckbares Lernblatt. Die Lösungen stehen in einem eigenen Abschnitt am Ende.",
+    revisionBack: "Zurück zum Fortschritt",
+    revisionSource: "Fragen",
+    revisionWeak: "Schwache Fragen",
+    revisionMock: "Fehler in den letzten drei Probetests",
+    revisionTopic: "Ein Thema",
+    revisionTopicLabel: "Thema",
+    revisionLimit: "Maximale Anzahl der Fragen",
+    revisionAll: "Alle",
+    revisionInclude: "Erklärungen hinzufügen",
+    revisionIncludeArabic: "Arabische Erklärungen hinzufügen",
+    revisionLand: "Bundesland: {land}",
+    revisionDisclaimer: "Erklärungen sind Lernhilfen und kein offizieller Inhalt des BAMF.",
+    revisionCount: "{shown} von {matching} passenden Fragen",
+    revisionEmpty: "Keine Fragen passen zu dieser Auswahl. Wählen Sie eine andere Auswahl, um ein Lernblatt zu drucken.",
+    revisionAnswers: "Lösungen",
+    revisionOld: "Ältere Probetests haben nicht gespeichert, welche Fragen falsch waren. Berücksichtigt werden nur die verfügbaren Angaben aus den letzten drei Probetests für dieses Bundesland.",
+    revisionArabicLabel: "محتوى تعليمي غير رسمي · Lernhilfe, nicht offiziell · Learning aid, not official",
     calendarHeading: "Kalender",
     calendarIntro: "Wählen Sie für jeden Tagestyp eine Startzeit. Alle Zeiten gelten für Europe/Berlin.",
     calendarTime: "Startzeit",

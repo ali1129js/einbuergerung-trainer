@@ -7,6 +7,7 @@ import { MockTest } from "@/pages/MockTest";
 import { PracticeIndex, PracticeSession } from "@/pages/Practice";
 import { ProgressPage } from "@/pages/ProgressPage";
 import { Review } from "@/pages/Review";
+import { RevisionSheet } from "@/pages/RevisionSheet";
 import { StudyPlanPage } from "@/pages/StudyPlan";
 import { WeakList, WeakPractice } from "@/pages/Weak";
 import { LocaleProvider, useLocale } from "@/state/LocaleContext";
@@ -33,6 +34,7 @@ function LandRoutes() {
             <Route path="/review" component={Review} />
             <Route path="/plan" component={StudyPlanPage} />
             <Route path="/progress" component={ProgressPage} />
+            <Route path="/progress/revision">{() => <RevisionSheet />}</Route>
             <Route>
               <NotFound />
             </Route>

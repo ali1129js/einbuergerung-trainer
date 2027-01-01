@@ -103,6 +103,9 @@ export function ProgressPage() {
           <button type="button" className="btn print-hide" onClick={() => window.print()}>
             {t.progressPrint}
           </button>
+          <Link href="/progress/revision" className="btn print-hide">
+            {t.revisionPrint}
+          </Link>
         </div>
         {copyStatus && (
           <p role="status" aria-live="polite" className="muted small print-hide">

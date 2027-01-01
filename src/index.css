@@ -662,3 +662,79 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .land-picker select {
   width: auto;
 }
+
+/* EINB-40: personal revision sheet */
+.revision-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.revision-controls label { gap: 6px; }
+.revision-sheet {
+  overflow-wrap: anywhere;
+}
+.revision-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.revision-item h4,
+.revision-item p { margin: 0 0 6px; }
+.revision-item figure { margin: 12px 0; }
+.revision-item img {
+  display: block;
+  max-width: 100%;
+  max-height: 75mm;
+  object-fit: contain;
+  background: #fff;
+}
+.revision-options { list-style: none; padding: 0; margin: 0; }
+.revision-options li { margin: 4px 0; }
+.revision-explanation { margin-top: 6px; }
+.revision-arabic {
+  margin-top: 8px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid currentColor;
+  text-align: start;
+}
+.revision-answers { margin-top: 32px; }
+.revision-print-root { display: none; }
+
+@media print {
+  body:has(.revision-print-root) > *:not(.revision-print-root) {
+    display: none !important;
+  }
+  body:has(.revision-print-root),
+  body:has(.revision-print-root) .revision-print-root {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .revision-print-root {
+    display: block !important;
+  }
+  .revision-print-root .revision-sheet,
+  .revision-print-root .revision-sheet *,
+  .revision-print-root .revision-sheet *::before,
+  .revision-print-root .revision-sheet *::after {
+    color: #000 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .revision-print-root .revision-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-bottom-color: #999;
+    padding: 8px 0;
+    font-size: 11pt;
+  }
+  .revision-print-root h2,
+  .revision-print-root h3,
+  .revision-print-root h4 {
+    break-after: avoid;
+  }
+  .revision-print-root .revision-answers {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0;
+  }
+}
